@@ -1,0 +1,22 @@
+import KhavinsonLp
+
+#print axioms KhavinsonLp.sum_of_two_squares_P_minus_H
+#print axioms KhavinsonLp.geometric_bound_H_le_P
+#print axioms KhavinsonLp.euclidean_regime_I_pos
+#print axioms KhavinsonLp.euclidean_regime_II_identity
+#print axioms KhavinsonLp.euclidean_regime_II_pos
+#print axioms KhavinsonLp.quadratic_bernstein_identity
+#print axioms KhavinsonLp.euclidean_regime_III_endpoint
+#print axioms KhavinsonLp.euclidean_regime_III_pos
+#print axioms KhavinsonLp.euclidean_all_regimes_pos
+#print axioms KhavinsonLp.hyperbolic_radial_pos
+#print axioms KhavinsonLp.hyperbolic_tangential_neg
+#print axioms KhavinsonLp.hyperbolic_isotropy_zero
+#print axioms KhavinsonLp.gamma_endpoint_square_identity
+#print axioms KhavinsonLp.gamma_regime_I_pos
+#print axioms KhavinsonLp.gamma_regime_II_identity
+#print axioms KhavinsonLp.gamma_regime_III_nonneg
+#print axioms KhavinsonLp.gamma_regime_III_pos_interior
+#print axioms KhavinsonLp.rodrigues_term2_cancellation
+#print axioms KhavinsonLp.rodrigues_term3_cancellation
+#print axioms KhavinsonLp.dimension_two_barrier

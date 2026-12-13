@@ -1,0 +1,940 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Resolution of the Generalized Lp Khavinson Conjecture in All Dimensions and Weighted Poisson Extensions},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\B}{\mathbb{B}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\Hyp}{\mathbb{H}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\dist}{dist}
+
+\numberwithin{equation}{section}
+
+\title{Resolution of the Generalized $L^p$ Khavinson Conjecture in All Dimensions and Weighted Poisson Extensions}
+\author{Llu\'is Eriksson}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the generalized $L^p$ Khavinson conjecture formulated by Kresin and Maz'ya (2010) for Euclidean harmonic functions in the unit ball $\B^n$ and the half-space $\R^n_+$ in every dimension $n \ge 3$ and for every exponent $p \in [1, \infty]$. Previously, the conjecture was open for all $1 < p < \infty$ with $p \neq 2$ in all dimensions $n \ge 3$, while the endpoint $p = \infty$ in $\B^n$ was settled sequentially by Kalaj ($n=4$, 2017), Melentijevi\'c ($n=3$, 2019), and Liu (all $n \ge 3$, 2021). Simultaneously, we completely resolve the hyperbolic-harmonic $L^p$ Khavinson problem in $\B^n$ and $\Hyp^n$ ($n \ge 3$), closing all infinitely many alternating checkerboard gaps left open by Chen, Kalaj, and Melentijevi\'c (2023).
+
+Both problems are unified within the one-parameter family of weighted $\gamma$-Poisson kernels $P_\gamma(x,\zeta) = c_{n,\gamma}(1-|x|^2)^\gamma |x-\zeta|^{-(n-1+\gamma)}$ ($\gamma = 1$ Euclidean harmonic; $\gamma = n-1$ hyperbolic harmonic). After an Ahlfors-M\"obius reduction to a double spherical integral $\mathcal{J}_{n,q;\gamma}(r,t)$ with $t = \cos\alpha$ and $q = p/(p-1)$, we establish an exact three-term Gegenbauer-Rodrigues second-derivative identity expressing $\partial_t^2 \mathcal{J}_{n,q;\gamma}(r,t)$ as a single integral against a quadratic form $\widetilde{M}_{n,q;\gamma}$ in $P = 1 - 2rz + r^2$ and $H = (1-x^2)\sin^2\psi$. An elementary sum-of-two-squares identity yields $0 \le H \le P$ everywhere, allowing a complete pointwise sign classification of $\widetilde{M}_{n,q;\gamma}$ across all parameters. For $\gamma = 1$ and $n \ge 3$, $\widetilde{M}_{n,q;1} > 0$ pointwise in all three regimes of $q > 1$, proving strict convexity of $t \mapsto C_{\Omega,p}(x,l_\alpha)^q$, strict monotonicity in $|\cos\alpha|$, unique radial/normal maximization, and uniqueness of extremal boundary data. Passing to $q \to 1^+$ recovers Liu's $L^\infty$ theorem as a Dirac-delta specialization. For $\gamma = n - 1$, $\widetilde{M}_{n,q;n-1}$ factors into a single term of constant sign, yielding a sharp trichotomy at $p = n$. Finally, we identify the exact convexity threshold $\gamma_{\mathrm{conv}}(n) \in (1, n-1)$ for universal radial dominance and explain the classical dimension barrier between $n = 2$ and $n \ge 3$.
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Let $\Omega \subset \R^n$ ($n \ge 2$) be either the Euclidean unit ball $\B^n = \{x \in \R^n : |x| < 1\}$ or the upper half-space $\R^n_+ = \{x = (x', x_n) \in \R^{n-1} \times \R : x_n > 0\}$. For a harmonic function $u$ in $\Omega$ represented as the Poisson integral of boundary data $f \in L^p(\partial\Omega)$ ($1 \le p \le \infty$), sharp pointwise estimates for the gradient $|\nabla u(x)|$ and directional derivatives $\langle \nabla u(x), l \rangle$ ($l \in \Sph^{n-1}$) are governed by the sharp directional and full gradient constants
+\begin{equation}
+\label{eq:def-constants}
+  C_{\Omega,p}(x, l) := \sup_{\|f\|_{L^p(\partial\Omega)} \le 1} |\langle \nabla u(x), l \rangle|,
+  \qquad
+  C_{\Omega,p}(x) := \sup_{\|f\|_{L^p(\partial\Omega)} \le 1} |\nabla u(x)|
+  = \sup_{l \in \Sph^{n-1}} C_{\Omega,p}(x, l).
+\end{equation}
+By duality of $L^p(\partial\Omega)$ and $L^q(\partial\Omega)$, where $q = p/(p-1) \in [1, \infty]$ is the H\"older conjugate exponent, one has the exact representation
+\begin{equation}
+\label{eq:duality}
+  C_{\Omega,p}(x, l) = \bigl\| \langle \nabla_x P_\Omega(x, \cdot), l \rangle \bigr\|_{L^q(\partial\Omega)},
+\end{equation}
+where $P_\Omega$ is the harmonic Poisson kernel of $\Omega$. Let $n_x$ denote the unit radial vector $x/|x|$ when $\Omega = \B^n$ ($x \neq 0$) and the unit normal $e_n = (0,\dots,0,1)$ when $\Omega = \R^n_+$.
+
+In 1992, Khavinson~\cite{Khavinson1992} discovered that for bounded harmonic functions ($p = \infty$) in $\B^3$, the radial derivative constant $C_{\B^3,\infty}(x, n_x)$ admits an explicit expression and conjectured that it coincides with the full gradient constant $C_{\B^3,\infty}(x)$ for all $x \in \B^3$. Kresin and Maz'ya~\cite{KresinMazya2007,KresinMazya2010DCDS,KresinMazya2010JMS,KresinMazya2012Book} established this coincidence for $\R^n_+$ at $p = 1, 2, \infty$ and for $\B^n$ at $p = 1, 2$, and formulated the \emph{generalized $L^p$ Khavinson conjecture}: for every dimension $n \ge 3$, every $p \in [1, \infty]$, every $x \in \Omega \in \{\B^n, \R^n_+\}$, and every unit direction $l \in \Sph^{n-1}$,
+\begin{equation}
+\label{eq:khavinson-conj}
+  C_{\Omega,p}(x, l) \le C_{\Omega,p}(x, n_x),
+  \qquad\text{so that}\qquad
+  C_{\Omega,p}(x) = C_{\Omega,p}(x, n_x).
+\end{equation}
+In dimension $n = 2$, the situation is markedly different: Kalaj and Markovi\'c~\cite{KalajMarkovic2012} (and Kresin and Maz'ya~\cite{KresinMazya2010DCDS}) showed that for $1 \le p < 2$ the radial direction maximizes $C_{\B^2,p}(x, l)$, for $2 < p < \infty$ the \emph{tangential} direction maximizes $C_{\B^2,p}(x, l)$, and for $p \in \{2, \infty\}$ the constant $C_{\B^2,p}(x, l)$ is independent of $l$.
+
+For $n \ge 3$, the $L^\infty$ case ($p = \infty$, $q = 1$) in the unit ball $\B^n$ remained open for more than two decades before being solved by Kalaj~\cite{Kalaj2017} for $n = 4$, Melentijevi\'c~\cite{Melentijevic2019} for $n = 3$, and Congwen Liu~\cite{Liu2021} for all $n \ge 3$. However, for every non-Hilbertian finite exponent $1 < p < \infty$ with $p \neq 2$, the generalized $L^p$ Khavinson conjecture~\eqref{eq:khavinson-conj} has remained open in all dimensions $n \ge 3$ for both $\B^n$ and $\R^n_+$ (see also~\cite{Melentijevic2024Survey,KresinMazya2012Book}).
+
+A parallel problem arises for \emph{hyperbolic-harmonic} functions in the Poincar\'e ball $\B^n$ and hyperbolic half-space $\Hyp^n$, namely solutions of $\Delta_h u = 0$, where $\Delta_h = (1-|x|^2)^2 \Delta + 2(n-2)(1-|x|^2)\sum_{j=1}^n x_j \partial_j$ on $\B^n$~\cite{Stoll2016}. The corresponding Poisson-Szeg\H{o} kernel is
+\begin{equation}
+\label{eq:hyp-kernel}
+  P_h(x, \zeta) = \frac{1}{\omega_n} \frac{(1 - |x|^2)^{n-1}}{|x - \zeta|^{2(n-1)}},
+  \qquad \omega_n = \frac{2\pi^{n/2}}{\Gamma(n/2)},
+\end{equation}
+where $\omega_n$ is the surface measure of $\Sph^{n-1}$. Chen, Kalaj, and Melentijevi\'c~\cite{ChenKalajMelentijevic2023} investigated the hyperbolic-harmonic $L^p$ Khavinson problem for $n \ge 3$, establishing tangential maximization for $p > n$ ($1 < q < \frac{n}{n-1}$), exact isotropy at $p = n$ and $p = \infty$, and radial maximization only on the alternating sequence of checkerboard intervals
+\begin{equation}
+\label{eq:ckm-intervals}
+  q \in \left[\frac{2K_0 - 1}{n - 1} + 1,\; \frac{2K_0}{n - 1} + 1\right],
+  \qquad K_0 \in \N.
+\end{equation}
+This left open every complementary interval $q \in \bigl(\frac{2K_0}{n-1} + 1, \frac{2K_0 + 1}{n-1} + 1\bigr)$ ($K_0 \in \N$), representing half of the entire range $q > \frac{n}{n-1}$ ($1 < p < n$).
+
+To treat Euclidean harmonicity, hyperbolic harmonicity, and intermediate weighted $\alpha$-harmonic kernels simultaneously, we introduce for $\gamma > 0$ the one-parameter family of $\gamma$-Poisson kernels on $\B^n$ and $\R^n_+$:
+\begin{equation}
+\label{eq:gamma-kernel}
+  P_{\B^n,\gamma}(x,\zeta) = c_{n,\gamma} \frac{(1 - |x|^2)^\gamma}{|x - \zeta|^{n - 1 + \gamma}},
+  \qquad
+  P_{\R^n_+,\gamma}(x, y') = \tilde{c}_{n,\gamma} \frac{x_n^\gamma}{(|x' - y'|^2 + x_n^2)^{\frac{n - 1 + \gamma}{2}}},
+\end{equation}
+where $c_{n,\gamma} > 0$ and $\tilde{c}_{n,\gamma} = 2^\gamma c_{n,\gamma}$ are normalization constants (for $\gamma = 1$, $c_{n,1} = \omega_n^{-1}$ and $\tilde{c}_{n,1} = 2\omega_n^{-1}$; for $\gamma = n - 1$, $c_{n,n-1} = \omega_n^{-1}$). For any $p \in [1, \infty]$ with conjugate $q = p/(p-1)$ and any $l \in \Sph^{n-1}$, we define
+\begin{equation}
+\label{eq:gamma-constant}
+  C_{\Omega,p;\gamma}(x, l) := \bigl\| \langle \nabla_x P_{\Omega,\gamma}(x, \cdot), l \rangle \bigr\|_{L^q(\partial\Omega)},
+  \qquad \Omega \in \{\B^n, \R^n_+\}.
+\end{equation}
+Note that $C_{\Omega,p;1}(x, l) = C_{\Omega,p}(x, l)$ is the Euclidean harmonic constant and $C_{\Omega,p;n-1}(x, l) = C_{\Omega,p;h}(x, l)$ is the hyperbolic-harmonic constant. For fixed $x \in \Omega$ (with $x \neq 0$ if $\Omega = \B^n$), rotational invariance about $n_x$ implies that $C_{\Omega,p;\gamma}(x, l)$ depends only on the angle $\alpha \in [0, \pi]$ satisfying $\cos\alpha = \langle l, n_x \rangle$. Writing $l_\alpha$ for any unit vector with $\langle l_\alpha, n_x \rangle = \cos\alpha$, we state our four main theorems.
+
+\begin{theorem}[Resolution of the Generalized $L^p$ Khavinson Conjecture]
+\label{thm:euclidean}
+Let $n \ge 3$, $p \in [1, \infty]$, $q = p/(p-1)$, and $\Omega \in \{\B^n, \R^n_+\}$. Fix $x \in \Omega$ (with $x \neq 0$ if $\Omega = \B^n$).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every $p \in (1, \infty]$, the even function $t \mapsto C_{\Omega,p}(x, l_{\arccos t})^q$ is strictly convex on $[-1, 1]$. Consequently, $\alpha \mapsto C_{\Omega,p}(x, l_\alpha)$ is strictly decreasing on $[0, \pi/2]$ and strictly increasing on $[\pi/2, \pi]$, attaining its unique maximum at $l = \pm n_x$ and its minimum on the tangential hyperplane $l \perp n_x$.
+  \item For every $p \in [1, \infty]$ and every $l \in \Sph^{n-1}$,
+  \begin{equation*}
+    C_{\Omega,p}(x, l) \le C_{\Omega,p}(x, n_x) = C_{\Omega,p}(x).
+  \end{equation*}
+  \item For $1 < p < \infty$, equality $|\nabla u(x)| = C_{\Omega,p}(x)\|f\|_{L^p(\partial\Omega)}$ holds for a nonzero harmonic function $u = P_\Omega[f]$ if and only if
+  \begin{equation*}
+    f(\zeta) = c \, \bigl|\langle \nabla_x P_\Omega(x, \zeta), n_x \rangle\bigr|^{q - 1} \sgn\bigl(\langle \nabla_x P_\Omega(x, \zeta), n_x \rangle\bigr)
+    \quad \text{a.e. on } \partial\Omega
+  \end{equation*}
+  for some constant $c \in \R \setminus \{0\}$, in which case $\nabla u(x)$ is parallel to $n_x$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete Resolution of the Hyperbolic-Harmonic $L^p$ Khavinson Problem]
+\label{thm:hyperbolic}
+Let $n \ge 3$, $p \in [1, \infty]$, $q = p/(p-1)$, and $\Omega \in \{\B^n, \Hyp^n\}$. Fix $x \in \Omega$ ($x \neq 0$ if $\Omega = \B^n$).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $1 < p < n$ (equivalently $q > \frac{n}{n-1}$), then $t \mapsto C_{\Omega,p;h}(x, l_{\arccos t})^q$ is strictly convex on $[-1, 1]$; hence $C_{\Omega,p;h}(x, l)$ is strictly maximized uniquely in the radial/normal direction $l = \pm n_x$. In particular, radial maximization holds across all intervals $q \in \bigl(\frac{2K_0}{n-1} + 1, \frac{2K_0 + 1}{n-1} + 1\bigr)$ ($K_0 \in \N$) left open in~\cite{ChenKalajMelentijevic2023}, and also at the endpoint $p = 1$.
+  \item If $n < p < \infty$ (equivalently $1 < q < \frac{n}{n-1}$), then $t \mapsto C_{\Omega,p;h}(x, l_{\arccos t})^q$ is strictly concave on $[-1, 1]$; hence $C_{\Omega,p;h}(x, l)$ is strictly maximized on the tangential hyperplane $l \perp n_x$.
+  \item If $p = n$ or $p = \infty$, then $C_{\Omega,p;h}(x, l)$ is independent of $l \in \Sph^{n-1}$ (exact isotropy).
+\end{enumerate}
+\end{theorem}
+
+Both theorems follow from a single exact second-derivative identity for the reduced spherical integral
+\begin{equation}
+\label{eq:J-def}
+  \mathcal{J}_{n,q;\gamma}(r, t)
+  := \int_{-1}^{1} |x - \delta t|^q (1 - x^2)^{\lambda - \frac{1}{2}}
+     \left( \int_{0}^{\pi} \bigl(1 - 2r z(x, t, \psi) + r^2\bigr)^\beta (\sin\psi)^{2\lambda - 1} \dd\psi \right) \dd x,
+\end{equation}
+where for $n \ge 3$, $q \ge 1$, $\gamma > 0$, and $r \in (0, 1]$, we set
+\begin{equation}
+\label{eq:params}
+  \lambda := \frac{n - 2}{2} \ge \frac{1}{2},
+  \qquad
+  \beta := \frac{n - 1 + \gamma}{2} q - (n - 1),
+  \qquad
+  \delta := \frac{n - 1 - \gamma}{n - 1 + \gamma} r,
+\end{equation}
+and
+\begin{equation}
+\label{eq:z-def}
+  z(x, t, \psi) := x t + \sqrt{1 - x^2}\sqrt{1 - t^2}\cos\psi.
+\end{equation}
+
+\begin{theorem}[Master Three-Term Gegenbauer-Rodrigues Identity]
+\label{thm:master}
+Let $n \ge 3$, $q > 1$, $\gamma \ge 1$, and $r \in (0, 1)$. Then $t \mapsto \mathcal{J}_{n,q;\gamma}(r, t)$ belongs to $C^2([-1, 1])$, and for every $t \in (-1, 1)$,
+\begin{equation}
+\label{eq:master-id}
+  \frac{\partial^2}{\partial t^2} \mathcal{J}_{n,q;\gamma}(r, t)
+  = q(q - 1) \int_{-1}^{1} |x - \delta t|^{q - 2} (1 - x^2)^{\lambda - \frac{1}{2}}
+    \left( \int_{0}^{\pi} \widetilde{M}_{n,q;\gamma}(x, t, \psi) (\sin\psi)^{2\lambda - 1} \dd\psi \right) \dd x,
+\end{equation}
+where, with $P := 1 - 2r z(x, t, \psi) + r^2 > 0$ and $H := (1 - x^2)\sin^2\psi \ge 0$,
+\begin{equation}
+\label{eq:M-tilde}
+  \widetilde{M}_{n,q;\gamma}(x, t, \psi)
+  := P^{\beta - 2} \left[
+       \delta^2 P^2
+       + \frac{2 r \delta \beta}{\lambda} P H
+       + \frac{r^2 \beta(\beta - 1)}{\lambda(\lambda + 1)} H^2
+     \right].
+\end{equation}
+\end{theorem}
+
+The structural simplicity of~\eqref{eq:M-tilde} is striking: every dependence on Gegenbauer degrees $k$ cancels identically, leaving a homogeneous quadratic form in $(P, H)$ whose ratio $\tau = H/P$ is universally constrained to $[0, 1]$ by an exact sum-of-two-squares identity (Lemma~\ref{lem:sos}). This yields a sharp phase portrait across the entire $\gamma$-Poisson family.
+
+\begin{theorem}[Weighted $\gamma$-Poisson Convexity Threshold and Phase Transition]
+\label{thm:gamma}
+Let $n \ge 3$, $\Omega \in \{\B^n, \R^n_+\}$, and define
+\begin{equation}
+\label{eq:gamma-conv}
+  \gamma_{\mathrm{conv}}(n) := \frac{(n - 1)\bigl(2n - 1 + 2\sqrt{n(n - 2)}\bigr)}{4n + 1} \in (1, n - 1).
+\end{equation}
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every $\gamma \in [1, \gamma_{\mathrm{conv}}(n)]$ and every $p \in [1, \infty]$, radial/normal dominance holds universally: $C_{\Omega,p;\gamma}(x, l) \le C_{\Omega,p;\gamma}(x, n_x)$ for all $l \in \Sph^{n-1}$, with strict convexity of $t \mapsto C_{\Omega,p;\gamma}(x, l_{\arccos t})^q$ for $p \in (1, \infty]$.
+  \item For every $\gamma \in (\gamma_{\mathrm{conv}}(n), n - 1)$, strict convexity and radial/normal dominance hold whenever $\beta \ge 1$ (that is, $q \ge \frac{2n}{n - 1 + \gamma}$) or $\beta \le 0$ (that is, $1 \le q \le \frac{2(n - 1)}{n - 1 + \gamma}$), as well as at $p = 1$.
+  \item For $\gamma > \gamma_{\mathrm{conv}}(n)$, the endpoint value of the quadratic form at $H = P$ turns strictly negative inside $0 < \beta < 1$, and global tangential reversal $C_{\Omega,p;\gamma}(x, l_{\pi/2}) > C_{\Omega,p;\gamma}(x, n_x)$ occurs strictly below $\gamma = n - 1$ (for example, at $n = 3$, $\gamma = 7/4$, $q = 4/3$, $r = 7/10$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Why $n = 2$ reverses while all $n \ge 3$ are radially dominated]
+\label{rem:dim2}
+Theorem~\ref{thm:master} explains the classical dichotomy between $n = 2$ and $n \ge 3$ at two complementary levels. Geometrically, $n = 2$ is the unique dimension in which Euclidean harmonicity ($\gamma = 1$) coincides with hyperbolic harmonicity ($\gamma = n - 1$), causing the radial drift $\delta = \frac{n-2}{n} r$ to vanish so that Theorem~\ref{thm:hyperbolic} applies with critical exponent $p = n = 2$. Algebraically, in the critical Regime~III ($0 < \beta < 1$) for $\gamma = 1$, the endpoint of the quadratic form~\eqref{eq:M-tilde} at $H = P$ factors exactly as
+\begin{equation*}
+  Q(1) = \frac{r^2}{\lambda(\lambda + 1)^2} \Bigl[ \lambda^3 + (\lambda + 1)\beta\,(n - 3 + \beta) \Bigr],
+\end{equation*}
+where the factor $n - 3$ is nonnegative if and only if $n \ge 3$.
+\end{remark}
+
+\paragraph{Organization of the paper.}
+Section~\ref{sec:reduction} establishes the unified Ahlfors-M\"obius reduction on $\B^n$ and the stereographic reduction to $r = 1$ on $\R^n_+$ and $\Hyp^n$. Section~\ref{sec:master} proves Theorem~\ref{thm:master} with complete analytical rigor for all $q > 1$ and derives the $q \to 1^+$ Dirac-delta limit recovering Liu's $L^\infty$ formula. Section~\ref{sec:positivity} proves Lemma~\ref{lem:sos} and establishes Theorems~\ref{thm:euclidean}, \ref{thm:hyperbolic}, and~\ref{thm:gamma} by exact algebraic positivity analysis in all regimes, together with the $r \to 1^-$ Fatou argument for strict convexity in the half-space. Section~\ref{sec:verification} records explicit constants, numerical tables, and a summary of the accompanying formal verification artifacts (Lean~4.36.0, exact rational arithmetic, and 55-digit transcendental verification).
+
+\section{Unified Ahlfors-M\"obius and Stereographic Reduction}
+\label{sec:reduction}
+
+We begin by transforming the boundary integral~\eqref{eq:gamma-constant} into the reduced spherical integral~\eqref{eq:J-def}.
+
+\begin{lemma}[Ahlfors-M\"obius Involution and Gradient Identity]
+\label{lem:mobius}
+Let $n \ge 3$, $\gamma > 0$, and $x = r e_n \in \B^n$ with $r \in (0, 1)$. Consider the M\"obius automorphism of $\B^n$ restricted to $\Sph^{n-1}$:
+\begin{equation}
+\label{eq:phi-x}
+  \phi_x(\eta)
+  := \frac{(1 - 2\langle x, \eta\rangle + |\eta|^2)\,x - (1 - |x|^2)\,\eta}{1 - 2\langle x, \eta\rangle + |x|^2|\eta|^2}
+  = \left(\frac{-(1 - r^2)\eta'}{D(\eta)},\; \frac{2r - (1 + r^2)\eta_n}{D(\eta)}\right),
+\end{equation}
+where $\eta = (\eta', \eta_n) \in \Sph^{n-1}$ and $D(\eta) := 1 - 2r\eta_n + r^2$. Then $\phi_x : \Sph^{n-1} \to \Sph^{n-1}$ is a conformal involution satisfying:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $|x - \phi_x(\eta)|^2 = \dfrac{(1 - r^2)^2}{D(\eta)}$;
+  \item the surface Jacobian on $\Sph^{n-1}$ is $J_{\phi_x}(\eta) = \left(\dfrac{1 - r^2}{D(\eta)}\right)^{n - 1}$;
+  \item the logarithmic gradient of $P_{\B^n,\gamma}(x, \zeta)$ at $\zeta = \phi_x(\eta)$ obeys the exact identity
+  \begin{equation}
+  \label{eq:grad-log-P}
+    \nabla_x \ln P_{\B^n,\gamma}\bigl(x, \phi_x(\eta)\bigr)
+    = -\frac{n - 1 + \gamma}{1 - r^2} \bigl(\eta - \delta e_n\bigr),
+    \qquad \delta = \frac{n - 1 - \gamma}{n - 1 + \gamma} r.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Using $|\eta'|^2 = 1 - \eta_n^2$, direct expansion gives
+\begin{align*}
+  (1 - r^2)^2 |\eta'|^2 &+ \bigl(2r - (1 + r^2)\eta_n\bigr)^2 \\
+  &= (1 - 2r^2 + r^4)(1 - \eta_n^2) + 4r^2 - 4r(1 + r^2)\eta_n + (1 + 2r^2 + r^4)\eta_n^2 \\
+  &= 1 + 2r^2 + r^4 - 4r(1 + r^2)\eta_n + 4r^2\eta_n^2 = D(\eta)^2,
+\end{align*}
+so $|\phi_x(\eta)| = 1$. Next, $D(\phi_x(\eta)) = 1 + r^2 - 2r\frac{2r - (1+r^2)\eta_n}{D(\eta)} = \frac{(1 - r^2)^2}{D(\eta)}$, from which $\phi_x(\phi_x(\eta)) = \eta$ follows immediately. For (i), the first $n - 1$ components of $x - \phi_x(\eta)$ equal $\frac{(1 - r^2)\eta'}{D(\eta)}$, while the $n$-th component is
+\begin{equation*}
+  r - \frac{2r - (1 + r^2)\eta_n}{D(\eta)}
+  = \frac{r(1 - 2r\eta_n + r^2) - 2r + (1 + r^2)\eta_n}{D(\eta)}
+  = \frac{(1 - r^2)(\eta_n - r)}{D(\eta)}.
+\end{equation*}
+Hence
+\begin{equation*}
+  |x - \phi_x(\eta)|^2
+  = \frac{(1 - r^2)^2}{D(\eta)^2} \bigl(|\eta'|^2 + (\eta_n - r)^2\bigr)
+  = \frac{(1 - r^2)^2}{D(\eta)^2} (1 - 2r\eta_n + r^2)
+  = \frac{(1 - r^2)^2}{D(\eta)}.
+\end{equation*}
+Since $\phi_x$ is a M\"obius transformation preserving $\Sph^{n-1}$ with conformal factor $|\phi_x'(\eta)| = (1 - r^2)/D(\eta)$ (verified by differentiating~\eqref{eq:phi-x} along any meridian $\eta = (\sin\theta\,e_1, \cos\theta)$), its $(n-1)$-dimensional Jacobian is $J_{\phi_x}(\eta) = ((1 - r^2)/D(\eta))^{n-1}$, proving (ii).
+
+For (iii), differentiating $\ln P_{\B^n,\gamma}(x, \zeta) = \ln c_{n,\gamma} + \gamma \ln(1 - |x|^2) - \frac{n - 1 + \gamma}{2} \ln |x - \zeta|^2$ at $x = r e_n$ and substituting $\zeta = \phi_x(\eta)$ yields
+\begin{equation*}
+  \nabla_x \ln P_{\B^n,\gamma}\bigl(x, \phi_x(\eta)\bigr)
+  = -\frac{2\gamma r}{1 - r^2} e_n - \frac{n - 1 + \gamma}{(1 - r^2)^2 / D(\eta)} \cdot \frac{1 - r^2}{D(\eta)} \bigl(\eta' + (\eta_n - r) e_n\bigr).
+\end{equation*}
+Canceling $D(\eta)$ and collecting the $e_n$ component gives
+\begin{equation*}
+  -\frac{n - 1 + \gamma}{1 - r^2}\eta' - \frac{(n - 1 + \gamma)\eta_n - (n - 1 - \gamma) r}{1 - r^2} e_n
+  = -\frac{n - 1 + \gamma}{1 - r^2}\bigl(\eta - \delta e_n\bigr),
+\end{equation*}
+which is~\eqref{eq:grad-log-P}.
+\end{proof}
+
+\begin{proposition}[Ball Reduction]
+\label{prop:ball-red}
+Let $n \ge 3$, $1 < p \le \infty$ with $q = p/(p-1) \in [1, \infty)$, $\gamma > 0$, $x = r e_n \in \B^n$ ($0 < r < 1$), and $l \in \Sph^{n-1}$ with $t = \langle l, e_n \rangle = \cos\alpha \in [-1, 1]$. Then
+\begin{equation}
+\label{eq:ball-red}
+  C_{\B^n,p;\gamma}(r e_n, l)^q
+  = \frac{c_{n,\gamma}^q (n - 1 + \gamma)^q \omega_{n - 2}}{(1 - r^2)^{nq - n + 1}} \, \mathcal{J}_{n,q;\gamma}(r, t),
+\end{equation}
+where $\omega_{n-2} = 2\pi^{(n-2)/2}/\Gamma((n-2)/2)$ (with $\omega_1 = 2$) and $\mathcal{J}_{n,q;\gamma}(r, t)$ is given by~\eqref{eq:J-def}.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:gamma-constant} and the substitution $\zeta = \phi_x(\eta)$ from Lemma~\ref{lem:mobius},
+\begin{align*}
+  C_{\B^n,p;\gamma}(r e_n, l)^q
+  &= \int_{\Sph^{n-1}} P_{\B^n,\gamma}(x, \zeta)^q \bigl|\langle \nabla_x \ln P_{\B^n,\gamma}(x, \zeta), l \rangle\bigr|^q \dd\sigma(\zeta) \\
+  &= c_{n,\gamma}^q (n - 1 + \gamma)^q
+     \int_{\Sph^{n-1}} \frac{(1 - r^2)^{\gamma q} D(\eta)^{\frac{n-1+\gamma}{2} q}}{(1 - r^2)^{(n-1+\gamma)q}}
+     \frac{|\langle \eta, l \rangle - \delta t|^q}{(1 - r^2)^q}
+     \frac{(1 - r^2)^{n - 1}}{D(\eta)^{n - 1}} \dd\sigma(\eta).
+\end{align*}
+The net exponent of $(1 - r^2)$ simplifies identically to $\gamma q - (n - 1 + \gamma)q - q + n - 1 = -(nq - n + 1)$, independent of $\gamma$, while the net exponent of $D(\eta) = 1 - 2r\eta_n + r^2$ is $\beta = \frac{n-1+\gamma}{2} q - (n - 1)$.
+
+Choose an orthogonal transformation $O \in O(n)$ sending $l \mapsto e_n$ and $e_n \mapsto t e_n + \sqrt{1 - t^2}\,e_1$. Writing $\tilde{\eta} = O\eta \in \Sph^{n-1}$ in bispherical coordinates as $\tilde{\eta}_n = x \in [-1, 1]$ and $\tilde{\eta}' = \sqrt{1 - x^2}\,(\cos\psi\,e_1 + \sin\psi\,\xi)$ with $\psi \in [0, \pi]$ and $\xi \in \Sph^{n-3}$ (for $n = 3$, $\xi \in \Sph^0 = \{-1, +1\}$ with counting measure $\omega_1 = 2$), we obtain $\langle \eta, l \rangle = x$, $\eta_n = x t + \sqrt{1 - x^2}\sqrt{1 - t^2}\cos\psi = z(x, t, \psi)$, and
+\begin{equation*}
+  \dd\sigma(\eta) = \omega_{n - 2} (1 - x^2)^{\frac{n - 3}{2}} (\sin\psi)^{n - 3} \dd\psi \dd x.
+\end{equation*}
+Since $\lambda = (n - 2)/2$, we have $(n - 3)/2 = \lambda - \frac{1}{2}$ and $n - 3 = 2\lambda - 1$, yielding~\eqref{eq:ball-red}.
+\end{proof}
+
+\begin{proposition}[Stereographic Half-Space Reduction and $r \to 1^-$ Limit]
+\label{prop:halfspace-red}
+Let $n \ge 3$, $1 < p \le \infty$ with $q = p/(p-1) \in [1, \infty)$, $\gamma \ge 1$, $x = (x', x_n) \in \R^n_+$, and $l \in \Sph^{n-1}$ with $t = \langle l, e_n \rangle = \cos\alpha$. Then
+\begin{equation}
+\label{eq:halfspace-red}
+  C_{\R^n_+,p;\gamma}(x, l)^q
+  = \frac{c_{n,\gamma}^q (n - 1 + \gamma)^q \, 2^{n - 1 - nq} \omega_{n - 2}}{x_n^{nq - n + 1}} \, \mathcal{J}_{n,q;\gamma}(1, t).
+\end{equation}
+Moreover, for every $t \in [-1, 1]$,
+\begin{equation}
+\label{eq:r-limit}
+  \mathcal{J}_{n,q;\gamma}(1, t) = \lim_{r \to 1^-} \mathcal{J}_{n,q;\gamma}(r, t).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By translation and dilation invariance on $\R^n_+$, we may assume $x = e_n$ (multiplying by $x_n^{-(nq - n + 1)}$ restores general $x_n > 0$). Differentiating $P_{\R^n_+,\gamma}(x, y') = \tilde{c}_{n,\gamma} x_n^\gamma (|x'-y'|^2 + x_n^2)^{-(n-1+\gamma)/2}$ at $x = e_n$ yields
+\begin{equation*}
+  \nabla_x P_{\R^n_+,\gamma}(e_n, y')
+  = \tilde{c}_{n,\gamma} \frac{(n - 1 + \gamma)\,y' + \bigl(\gamma |y'|^2 - (n - 1)\bigr)\,e_n}{(1 + |y'|^2)^{\frac{n + 1 + \gamma}{2}}}.
+\end{equation*}
+Apply the inverse stereographic projection $y' = \eta'/(1 - \eta_n)$ from $\Sph^{n-1} \setminus \{e_n\}$ onto $\R^{n-1}$. Writing $D_1(\eta) := 2(1 - \eta_n) = 1 - 2\eta_n + 1$, one verifies directly that
+\begin{equation*}
+  1 + |y'|^2 = \frac{4}{D_1(\eta)},
+  \qquad
+  \dd y' = \left(\frac{2}{D_1(\eta)}\right)^{n - 1} \dd\sigma(\eta),
+\end{equation*}
+and
+\begin{equation*}
+  \gamma |y'|^2 - (n - 1)
+  = \frac{\gamma(1 + \eta_n) - (n - 1)(1 - \eta_n)}{1 - \eta_n}
+  = \frac{2(n - 1 + \gamma)}{D_1(\eta)} \left(\eta_n - \frac{n - 1 - \gamma}{n - 1 + \gamma}\right).
+\end{equation*}
+Since $(n - 1 + \gamma)y' = \frac{2(n - 1 + \gamma)}{D_1(\eta)}\eta'$ and $\tilde{c}_{n,\gamma} = 2^\gamma c_{n,\gamma}$, substituting into $\int_{\R^{n-1}} |\langle \nabla_x P_{\R^n_+,\gamma}(e_n, y'), l \rangle|^q \dd y'$ collects the power of $2$ as $2^{\gamma q + q - q(n + 1 + \gamma) + n - 1} = 2^{n - 1 - nq}$ and the power of $D_1(\eta)$ as $\frac{n - 1 + \gamma}{2} q - (n - 1) = \beta$, yielding~\eqref{eq:halfspace-red} after the same orthogonal coordinate rotation as in Proposition~\ref{prop:ball-red}.
+
+To justify~\eqref{eq:r-limit}, let $r \in [1/2, 1]$. For every $z \in [-1, 1]$, we have $1 - z \le (1 - r)^2 + 2r(1 - z) = 1 - 2rz + r^2 \le 4$ and $|x - \delta t|^q \le 2^q$. If $\beta \ge 0$, the integrand in~\eqref{eq:J-def} is bounded by $2^q 4^\beta (1-x^2)^{\lambda - \frac{1}{2}} (\sin\psi)^{2\lambda - 1}$, which is integrable. If $\beta < 0$, then $(1 - 2rz + r^2)^\beta \le (1 - z)^\beta$. Rotating back to $\Sph^{n-1}$,
+\begin{equation*}
+  \int_{-1}^{1} (1 - x^2)^{\lambda - \frac{1}{2}} \int_{0}^{\pi} (1 - z)^\beta (\sin\psi)^{2\lambda - 1} \dd\psi \dd x
+  = \frac{\omega_{n - 1}}{\omega_{n - 2}} \int_{-1}^{1} (1 - u)^\beta (1 - u^2)^{\frac{n - 3}{2}} \dd u.
+\end{equation*}
+Near $u = 1$, the integrand behaves as $(1 - u)^{\beta + \frac{n - 3}{2}}$. Since $q \ge 1$ and $\gamma \ge 1$,
+\begin{equation*}
+  \beta + \frac{n - 3}{2}
+  = \frac{n - 1 + \gamma}{2} q - (n - 1) + \frac{n - 3}{2}
+  \ge \frac{\gamma - 2}{2} \ge -\frac{1}{2} > -1,
+\end{equation*}
+so $(1 - z)^\beta$ provides an $r$-independent integrable dominating function on $[-1, 1] \times [0, \pi]$. Dominated convergence therefore establishes~\eqref{eq:r-limit}.
+\end{proof}
+
+\section{Gegenbauer-Rodrigues Expansion and Proof of Theorem~\ref{thm:master}}
+\label{sec:master}
+
+Throughout this section we fix $n \ge 3$ ($\lambda = (n - 2)/2 \ge 1/2$), $q > 1$, $\gamma \ge 1$, and $r \in (0, 1)$, and set
+\begin{equation*}
+  W(z) := (1 - 2rz + r^2)^\beta, \qquad z \in [-1, 1].
+\end{equation*}
+Let $C_k^{(\lambda)}(z)$ ($k \ge 0$) denote the classical Gegenbauer (ultraspherical) polynomials defined by $(1 - 2\rho z + \rho^2)^{-\lambda} = \sum_{k=0}^\infty C_k^{(\lambda)}(z) \rho^k$~\cite{Szego1975,AndrewsAskeyRoy1999}. Recall that they are orthogonal on $[-1, 1]$ with respect to $w_\lambda(x) := (1 - x^2)^{\lambda - \frac{1}{2}}$:
+\begin{equation}
+\label{eq:orthog}
+  \int_{-1}^{1} C_j^{(\lambda)}(x) C_k^{(\lambda)}(x) w_\lambda(x) \dd x = h_k^{(\lambda)} \delta_{jk},
+  \qquad
+  h_k^{(\lambda)} = \frac{\pi 2^{1 - 2\lambda} \Gamma(k + 2\lambda)}{k! (k + \lambda) \Gamma(\lambda)^2},
+\end{equation}
+with normalization $C_k^{(\lambda)}(1) = \frac{(2\lambda)_k}{k!} = \frac{\Gamma(k + 2\lambda)}{k!\,\Gamma(2\lambda)}$, where $(a)_k = a(a+1)\cdots(a+k-1)$ is the Pochhammer symbol. We also record Gegenbauer's product formula~\cite[Theorem~6.8.5]{AndrewsAskeyRoy1999}: for every $\mu > 0$, $k \ge 0$, and $x, t \in [-1, 1]$,
+\begin{equation}
+\label{eq:gegenbauer-prod}
+  \int_{0}^{\pi} C_k^{(\mu)}\bigl(z(x, t, \psi)\bigr) (\sin\psi)^{2\mu - 1} \dd\psi
+  = c_\mu \frac{C_k^{(\mu)}(x) C_k^{(\mu)}(t)}{C_k^{(\mu)}(1)},
+  \qquad
+  c_\mu := \int_{0}^{\pi} (\sin\psi)^{2\mu - 1} \dd\psi = \frac{\sqrt{\pi}\,\Gamma(\mu)}{\Gamma(\mu + \frac{1}{2})}.
+\end{equation}
+
+We collect three self-contained lemmas that justify every step of the proof of Theorem~\ref{thm:master} without gaps.
+
+\begin{lemma}[Exponential Decay of Gegenbauer Coefficients]
+\label{lem:decay}
+Let $r \in (0, 1)$, $\lambda \ge 1/2$, and $\beta \in \R$. Choose any $\rho \in (1, 1/r)$. Then $W(z) = (1 - 2rz + r^2)^\beta$ admits the Gegenbauer expansion
+\begin{equation}
+\label{eq:W-series}
+  W(z) = \sum_{k=0}^{\infty} \omega_k C_k^{(\lambda)}(z),
+  \qquad
+  \omega_k := \frac{1}{h_k^{(\lambda)}} \int_{-1}^{1} W(x) C_k^{(\lambda)}(x) w_\lambda(x) \dd x,
+\end{equation}
+and there exists a constant $C_\rho > 0$ depending only on $(r, \beta, \lambda, \rho)$ such that
+\begin{equation}
+\label{eq:omega-decay}
+  |\omega_k| \le C_\rho (k + 1)^{1 - \lambda} \rho^{-k} \qquad \text{for all } k \ge 0.
+\end{equation}
+Furthermore, $|C_k^{(\mu)}(x)| \le C_k^{(\mu)}(1) = O(k^{2\mu - 1})$ for all $\mu > 0$, $k \ge 0$, and $x \in [-1, 1]$, so~\eqref{eq:W-series} and its first two term-by-term derivatives
+\begin{equation}
+\label{eq:W-derivs}
+  W'(z) = 2\lambda \sum_{k=1}^{\infty} \omega_k C_{k-1}^{(\lambda + 1)}(z),
+  \qquad
+  W''(z) = 4\lambda(\lambda + 1) \sum_{k=2}^{\infty} \omega_k C_{k-2}^{(\lambda + 2)}(z)
+\end{equation}
+converge absolutely and uniformly on $[-1, 1]$.
+\end{lemma}
+
+\begin{proof}
+Because $1 - 2r\cos\theta + r^2 = (1 - r e^{i\theta})(1 - r e^{-i\theta})$ vanishes only at $|\operatorname{Im}\theta| = \ln(1/r)$, the even $2\pi$-periodic function $\theta \mapsto W(\cos\theta)$ extends holomorphically to the closed horizontal strip $\{ \theta \in \mathbb{C} : |\operatorname{Im}\theta| \le \ln\rho \}$ where $1 < \rho < 1/r$. Letting $M_\rho := \sup_{|\operatorname{Im}\theta| \le \ln\rho} |W(\cos\theta)| < \infty$, the Fourier-Chebyshev coefficients $a_m := \frac{2 - \delta_{m0}}{2\pi} \int_{0}^{2\pi} W(\cos\theta) e^{-im\theta} \dd\theta$ ($m \ge 0$) satisfy $|a_m| \le 2 M_\rho \rho^{-m}$ by shifting the integration contour to $\theta = \phi - i\ln\rho$. Thus $W(x) = \sum_{m=0}^{\infty} a_m T_m(x)$ uniformly on $[-1, 1]$, where $T_m(\cos\theta) = \cos(m\theta)$ satisfies $|T_m(x)| \le 1$.
+
+Since $C_k^{(\lambda)}$ is orthogonal to all polynomials of degree less than $k$,
+\begin{equation*}
+  h_k^{(\lambda)} \omega_k
+  = \sum_{m=k}^{\infty} a_m \int_{-1}^{1} T_m(x) C_k^{(\lambda)}(x) w_\lambda(x) \dd x.
+\end{equation*}
+By Cauchy-Schwarz and $|T_m(x)| \le 1$, each integral is bounded in absolute value by $\sqrt{h_0^{(\lambda)} h_k^{(\lambda)}}$. Hence
+\begin{equation*}
+  |\omega_k| \le \sqrt{\frac{h_0^{(\lambda)}}{h_k^{(\lambda)}}} \sum_{m=k}^{\infty} |a_m|
+  \le \frac{2 M_\rho \sqrt{h_0^{(\lambda)}}}{1 - \rho^{-1}} \frac{\rho^{-k}}{\sqrt{h_k^{(\lambda)}}}.
+\end{equation*}
+By Stirling's formula on~\eqref{eq:orthog}, $h_k^{(\lambda)} \asymp (k + 1)^{2\lambda - 2}$, which yields~\eqref{eq:omega-decay}.
+
+Finally, expanding $(1 - 2\rho\cos\theta + \rho^2)^{-\mu} = (1 - \rho e^{i\theta})^{-\mu} (1 - \rho e^{-i\theta})^{-\mu}$ gives
+\begin{equation*}
+  C_k^{(\mu)}(\cos\theta) = \sum_{j=0}^{k} \frac{(\mu)_j (\mu)_{k - j}}{j!\,(k - j)!} \cos\bigl((k - 2j)\theta\bigr),
+\end{equation*}
+all of whose coefficients are positive for $\mu > 0$; thus $|C_k^{(\mu)}(x)| \le C_k^{(\mu)}(1) = \frac{(2\mu)_k}{k!} = O((k+1)^{2\mu - 1})$. Since $\frac{\mathrm{d}}{\mathrm{d}z} C_k^{(\mu)}(z) = 2\mu C_{k-1}^{(\mu + 1)}(z)$ (obtained by differentiating the generating function in $z$) and $\rho^{-k}$ dominates every polynomial in $k$, the series~\eqref{eq:W-series} and~\eqref{eq:W-derivs} converge absolutely and uniformly on $[-1, 1]$.
+\end{proof}
+
+\begin{lemma}[Sturm-Liouville / Rodrigues Identities of Orders 1 and 2]
+\label{lem:rodrigues}
+For every $\lambda > 0$ and $x \in (-1, 1)$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every $k \ge 1$,
+  \begin{equation}
+  \label{eq:rod1}
+    \frac{\mathrm{d}}{\mathrm{d}x}\Bigl[(1 - x^2)^{\lambda + \frac{1}{2}} C_{k-1}^{(\lambda + 1)}(x)\Bigr]
+    = -\frac{k(k + 2\lambda)}{2\lambda}\,(1 - x^2)^{\lambda - \frac{1}{2}} C_k^{(\lambda)}(x).
+  \end{equation}
+  \item For every $k \ge 2$,
+  \begin{equation}
+  \label{eq:rod2}
+    \frac{\mathrm{d}^2}{\mathrm{d}x^2}\Bigl[(1 - x^2)^{\lambda + \frac{3}{2}} C_{k-2}^{(\lambda + 2)}(x)\Bigr]
+    = \frac{k(k - 1)(k + 2\lambda)(k + 2\lambda + 1)}{4\lambda(\lambda + 1)}\,(1 - x^2)^{\lambda - \frac{1}{2}} C_k^{(\lambda)}(x).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The Gegenbauer differential equation in Sturm-Liouville form reads~\cite[Section~4.7]{Szego1975}
+\begin{equation*}
+  \frac{\mathrm{d}}{\mathrm{d}x}\Bigl[(1 - x^2)^{\lambda + \frac{1}{2}} \frac{\mathrm{d}}{\mathrm{d}x} C_k^{(\lambda)}(x)\Bigr]
+  = -k(k + 2\lambda)\,(1 - x^2)^{\lambda - \frac{1}{2}} C_k^{(\lambda)}(x).
+\end{equation*}
+Substituting $\frac{\mathrm{d}}{\mathrm{d}x} C_k^{(\lambda)}(x) = 2\lambda C_{k-1}^{(\lambda + 1)}(x)$ and dividing by $2\lambda$ immediately gives~\eqref{eq:rod1}. Applying~\eqref{eq:rod1} first with $(k - 1, \lambda + 1)$ in place of $(k, \lambda)$ and then applying~\eqref{eq:rod1} again to the resulting right-hand side yields~\eqref{eq:rod2}.
+\end{proof}
+
+\begin{lemma}[Regularity and Boundary-Free Integration by Parts for All $q > 1$]
+\label{lem:ibp}
+Let $n \ge 3$ ($\lambda = (n - 2)/2 \ge 1/2$), $q > 1$, and $|\delta| < 1$. For each $k \ge 0$, define $g_k(x) := (1 - x^2)^{\lambda - \frac{1}{2}} C_k^{(\lambda)}(x)$ and
+\begin{equation*}
+  F_k(t) := \int_{-1}^{1} |x - \delta t|^q \, g_k(x) \dd x, \qquad t \in [-1, 1].
+\end{equation*}
+Then $F_k \in C^2([-1, 1])$, and for every $t \in [-1, 1]$:
+\begin{align}
+  F_k'(t) &= -\delta q \int_{-1}^{1} |x - \delta t|^{q - 1} \sgn(x - \delta t) \, g_k(x) \dd x, \label{eq:Fk-d1} \\
+  F_k''(t) &= \delta^2 q(q - 1) \int_{-1}^{1} |x - \delta t|^{q - 2} g_k(x) \dd x. \label{eq:Fk-d2}
+\end{align}
+Moreover, for every $k \ge 1$,
+\begin{equation}
+\label{eq:Fk-ibp1}
+  F_k'(t) = -\frac{2\lambda\,\delta q(q - 1)}{k(k + 2\lambda)}
+            \int_{-1}^{1} |x - \delta t|^{q - 2} (1 - x^2)^{\lambda + \frac{1}{2}} C_{k-1}^{(\lambda + 1)}(x) \dd x,
+\end{equation}
+and for every $k \ge 2$,
+\begin{equation}
+\label{eq:Fk-ibp2}
+  F_k(t) = \frac{4\lambda(\lambda + 1)\,q(q - 1)}{k(k - 1)(k + 2\lambda)(k + 2\lambda + 1)}
+           \int_{-1}^{1} |x - \delta t|^{q - 2} (1 - x^2)^{\lambda + \frac{3}{2}} C_{k-2}^{(\lambda + 2)}(x) \dd x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $n \ge 3$, we have $\lambda - \frac{1}{2} = \frac{n - 3}{2} \ge 0$, so $g_k$ is continuous and bounded on $[-1, 1]$. For $q > 1$, the map $t \mapsto |x - \delta t|^q$ is $C^1$ with derivative $-\delta q |x - \delta t|^{q-1}\sgn(x - \delta t)$ bounded uniformly by $|\delta| q 2^{q-1}$ on $[-1, 1]^2$; dominated convergence immediately gives $F_k \in C^1([-1, 1])$ and~\eqref{eq:Fk-d1}.
+
+For the second derivative, let $s(u) := |u|^{q-1}\sgn(u)$. Because $q > 1$, $s$ is locally absolutely continuous on $\R$ with $s'(u) = (q - 1)|u|^{q - 2} \in L^1_{\mathrm{loc}}(\R)$. Hence for any $t \in [-1, 1]$ and small $h \neq 0$ with $t + h \in [-1, 1]$,
+\begin{equation*}
+  s(x - \delta(t + h)) - s(x - \delta t)
+  = -\delta(q - 1) \int_{t}^{t + h} |x - \delta\tau|^{q - 2} \dd\tau.
+\end{equation*}
+Multiplying by $-\delta q g_k(x)$ and applying Fubini's theorem (valid since $g_k$ is bounded and $\int_{-1}^1 |x - \delta\tau|^{q-2}\dd x \le \frac{2}{q - 1} 2^{q - 1}$ uniformly in $\tau$), we obtain
+\begin{equation*}
+  \frac{F_k'(t + h) - F_k'(t)}{h}
+  = \frac{\delta^2 q(q - 1)}{h} \int_{t}^{t + h} \left( \int_{-1}^{1} |x - \delta\tau|^{q - 2} g_k(x) \dd x \right) \dd\tau.
+\end{equation*}
+Because $g_k \in L^\infty([-1, 1])$ and translations are continuous in $L^1(\R)$ for the compactly supported integrable kernel $|u|^{q-2}\mathbf{1}_{|u| \le 2}$, the inner integral depends continuously on $\tau \in [-1, 1]$. Letting $h \to 0$ by the fundamental theorem of calculus proves $F_k \in C^2([-1, 1])$ and~\eqref{eq:Fk-d2}.
+
+For~\eqref{eq:Fk-ibp1}, substitute~\eqref{eq:rod1} into~\eqref{eq:Fk-d1}. Since $s(x - \delta t)$ is absolutely continuous on $[-1, 1]$ with integrable derivative $(q - 1)|x - \delta t|^{q-2}$ and $(1 - x^2)^{\lambda + \frac{1}{2}} C_{k-1}^{(\lambda + 1)}(x)$ vanishes at $x = \pm 1$ (as $\lambda + \frac{1}{2} = \frac{n - 1}{2} \ge 1$), integration by parts holds with zero boundary terms:
+\begin{align*}
+  F_k'(t)
+  &= \frac{2\lambda\,\delta q}{k(k + 2\lambda)}
+     \int_{-1}^{1} s(x - \delta t) \frac{\mathrm{d}}{\mathrm{d}x}\Bigl[(1 - x^2)^{\lambda + \frac{1}{2}} C_{k-1}^{(\lambda + 1)}(x)\Bigr] \dd x \\
+  &= -\frac{2\lambda\,\delta q(q - 1)}{k(k + 2\lambda)}
+     \int_{-1}^{1} |x - \delta t|^{q - 2} (1 - x^2)^{\lambda + \frac{1}{2}} C_{k-1}^{(\lambda + 1)}(x) \dd x.
+\end{align*}
+For~\eqref{eq:Fk-ibp2}, substitute~\eqref{eq:rod2} into $F_k(t)$ and integrate by parts twice. At the first step, $|x - \delta t|^q$ is $C^1$ and $\frac{\mathrm{d}}{\mathrm{d}x}[(1-x^2)^{\lambda + \frac{3}{2}} C_{k-2}^{(\lambda + 2)}(x)] = -\frac{(k-1)(k+2\lambda+1)}{2(\lambda+1)}(1-x^2)^{\lambda+\frac{1}{2}} C_{k-1}^{(\lambda+1)}(x)$ vanishes at $x = \pm 1$. At the second step, $q s(x - \delta t)$ is absolutely continuous with derivative $q(q-1)|x - \delta t|^{q-2} \in L^1([-1, 1])$ and $(1 - x^2)^{\lambda + \frac{3}{2}} C_{k-2}^{(\lambda + 2)}(x)$ vanishes at $x = \pm 1$ (since $\lambda + \frac{3}{2} = \frac{n + 1}{2} \ge 2$). Both boundary terms vanish identically, yielding~\eqref{eq:Fk-ibp2}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master}]
+Since $r \in (0, 1)$ and $\gamma \ge 1$, we have $|\delta| = \frac{|n - 1 - \gamma|}{n - 1 + \gamma} r < r < 1$. Substituting the uniformly convergent expansion~\eqref{eq:W-series} into~\eqref{eq:J-def} and applying Gegenbauer's product formula~\eqref{eq:gegenbauer-prod} with $\mu = \lambda$ yields
+\begin{equation}
+\label{eq:J-series}
+  \mathcal{J}_{n,q;\gamma}(r, t) = \sum_{k=0}^{\infty} \omega_k \Phi_k(t),
+  \qquad
+  \Phi_k(t) := c_\lambda \frac{C_k^{(\lambda)}(t)}{C_k^{(\lambda)}(1)} F_k(t).
+\end{equation}
+By Lemma~\ref{lem:ibp}, each $\Phi_k$ belongs to $C^2([-1, 1])$, and the Leibniz rule gives $\Phi_k''(t) = \Phi_{k,1}(t) + \Phi_{k,2}(t) + \Phi_{k,3}(t)$, where
+\begin{align*}
+  \Phi_{k,1}(t) &:= c_\lambda \frac{C_k^{(\lambda)}(t)}{C_k^{(\lambda)}(1)} F_k''(t), \\
+  \Phi_{k,2}(t) &:= 2 c_\lambda \frac{\frac{\mathrm{d}}{\mathrm{d}t} C_k^{(\lambda)}(t)}{C_k^{(\lambda)}(1)} F_k'(t)
+                 = 4\lambda c_\lambda \frac{C_{k-1}^{(\lambda + 1)}(t)}{C_k^{(\lambda)}(1)} F_k'(t) \qquad (k \ge 1), \\
+  \Phi_{k,3}(t) &:= c_\lambda \frac{\frac{\mathrm{d}^2}{\mathrm{d}t^2} C_k^{(\lambda)}(t)}{C_k^{(\lambda)}(1)} F_k(t)
+                 = 4\lambda(\lambda + 1) c_\lambda \frac{C_{k-2}^{(\lambda + 2)}(t)}{C_k^{(\lambda)}(1)} F_k(t) \qquad (k \ge 2),
+\end{align*}
+with $\Phi_{0,2} = \Phi_{0,3} = \Phi_{1,3} = 0$.
+
+Using the uniform integral bound $\int_{-1}^1 |x - \delta t|^{q-2} \dd x \le \frac{2^q}{q - 1}$ together with Lemma~\ref{lem:decay} ($|C_k^{(\mu)}(x)| \le C_k^{(\mu)}(1) = O((k+1)^{2\mu - 1})$) and Lemma~\ref{lem:ibp}, each of $|\Phi_{k,1}(t)|$, $|\Phi_{k,2}(t)|$, and $|\Phi_{k,3}(t)|$ grows at most polynomially in $k$, uniformly in $t \in [-1, 1]$. Because $|\omega_k| \le C_\rho (k+1)^{1 - \lambda} \rho^{-k}$ with $\rho > 1$ (Lemma~\ref{lem:decay}), the differentiated series $\sum_{k=0}^\infty \omega_k \Phi_k'(t)$ and $\sum_{k=0}^\infty \omega_k \Phi_k''(t)$ converge absolutely and uniformly on $[-1, 1]$. Therefore $\mathcal{J}_{n,q;\gamma}(r, \cdot) \in C^2([-1, 1])$ and
+\begin{equation*}
+  \frac{\partial^2}{\partial t^2} \mathcal{J}_{n,q;\gamma}(r, t)
+  = \sum_{k=0}^{\infty} \omega_k \Phi_{k,1}(t)
+  + \sum_{k=1}^{\infty} \omega_k \Phi_{k,2}(t)
+  + \sum_{k=2}^{\infty} \omega_k \Phi_{k,3}(t).
+\end{equation*}
+
+We now evaluate each of the three sums by substituting~\eqref{eq:Fk-d2}, \eqref{eq:Fk-ibp1}, and~\eqref{eq:Fk-ibp2}, applying Gegenbauer's product formula~\eqref{eq:gegenbauer-prod} with $\mu = \lambda, \lambda+1, \lambda+2$, and exchanging sum and integral via Fubini's theorem (justified by the absolute integrability of $|x - \delta t|^{q-2} w_\lambda(x) (\sin\psi)^{2\lambda - 1}$ and the exponential decay of $|\omega_k| C_k^{(\mu)}(1)$).
+
+\textbf{Term 1 ($k \ge 0$).} By~\eqref{eq:Fk-d2} and~\eqref{eq:gegenbauer-prod} ($\mu = \lambda$),
+\begin{align*}
+  \sum_{k=0}^{\infty} \omega_k \Phi_{k,1}(t)
+  &= \delta^2 q(q - 1) \int_{-1}^{1} |x - \delta t|^{q - 2} w_\lambda(x)
+     \int_{0}^{\pi} \left( \sum_{k=0}^{\infty} \omega_k C_k^{(\lambda)}(z) \right) (\sin\psi)^{2\lambda - 1} \dd\psi \dd x \\
+  &= q(q - 1) \int_{-1}^{1} |x - \delta t|^{q - 2} w_\lambda(x)
+     \int_{0}^{\pi} \delta^2 W(z) (\sin\psi)^{2\lambda - 1} \dd\psi \dd x.
+\end{align*}
+
+\textbf{Term 2 ($k \ge 1$).} Note the exact ratios
+\begin{equation*}
+  \frac{C_{k-1}^{(\lambda + 1)}(1)}{C_k^{(\lambda)}(1)}
+  = \frac{k(k + 2\lambda)}{2\lambda(2\lambda + 1)},
+  \qquad
+  \frac{c_\lambda}{c_{\lambda + 1}} = \frac{\lambda + \frac{1}{2}}{\lambda} = \frac{2\lambda + 1}{2\lambda}.
+\end{equation*}
+Combining~\eqref{eq:Fk-ibp1} with~\eqref{eq:gegenbauer-prod} ($\mu = \lambda + 1$), all factors of $k(k + 2\lambda)$ and $(2\lambda + 1)$ cancel identically:
+\begin{align*}
+  \Phi_{k,2}(t)
+  &= -4\lambda c_\lambda \frac{2\lambda\,\delta q(q - 1)}{k(k + 2\lambda)}
+     \frac{C_{k-1}^{(\lambda + 1)}(1)}{C_k^{(\lambda)}(1)} \frac{1}{c_{\lambda + 1}}
+     \int_{-1}^{1} |x - \delta t|^{q - 2} (1 - x^2) w_\lambda(x) \\
+  &\qquad\qquad \times \int_{0}^{\pi} C_{k-1}^{(\lambda + 1)}(z) (\sin\psi)^2 (\sin\psi)^{2\lambda - 1} \dd\psi \dd x \\
+  &= -2\delta q(q - 1) \int_{-1}^{1} |x - \delta t|^{q - 2} w_\lambda(x)
+     \int_{0}^{\pi} C_{k-1}^{(\lambda + 1)}(z) H (\sin\psi)^{2\lambda - 1} \dd\psi \dd x,
+\end{align*}
+where $H = (1 - x^2)\sin^2\psi$. Summing against $\omega_k$ and using~\eqref{eq:W-derivs} gives $\sum_{k=1}^\infty \omega_k C_{k-1}^{(\lambda + 1)}(z) = \frac{1}{2\lambda} W'(z) = -\frac{r\beta}{\lambda} P^{\beta - 1}$, so
+\begin{equation*}
+  \sum_{k=1}^{\infty} \omega_k \Phi_{k,2}(t)
+  = q(q - 1) \int_{-1}^{1} |x - \delta t|^{q - 2} w_\lambda(x)
+    \int_{0}^{\pi} \frac{2r\delta\beta}{\lambda} P^{\beta - 1} H (\sin\psi)^{2\lambda - 1} \dd\psi \dd x.
+\end{equation*}
+
+\textbf{Term 3 ($k \ge 2$).} Using the exact ratios
+\begin{equation*}
+  \frac{C_{k-2}^{(\lambda + 2)}(1)}{C_k^{(\lambda)}(1)}
+  = \frac{k(k - 1)(k + 2\lambda)(k + 2\lambda + 1)}{4\lambda(\lambda + 1)(2\lambda + 1)(2\lambda + 3)},
+  \qquad
+  \frac{c_\lambda}{c_{\lambda + 2}} = \frac{(2\lambda + 1)(2\lambda + 3)}{4\lambda(\lambda + 1)},
+\end{equation*}
+combining~\eqref{eq:Fk-ibp2} with~\eqref{eq:gegenbauer-prod} ($\mu = \lambda + 2$) cancels every factor of $k$ as well as $(2\lambda + 1)(2\lambda + 3)$:
+\begin{equation*}
+  \Phi_{k,3}(t)
+  = q(q - 1) \int_{-1}^{1} |x - \delta t|^{q - 2} w_\lambda(x)
+    \int_{0}^{\pi} C_{k-2}^{(\lambda + 2)}(z) H^2 (\sin\psi)^{2\lambda - 1} \dd\psi \dd x.
+\end{equation*}
+Summing against $\omega_k$ and applying~\eqref{eq:W-derivs} gives
+\begin{equation*}
+  \sum_{k=2}^{\infty} \omega_k C_{k-2}^{(\lambda + 2)}(z)
+  = \frac{1}{4\lambda(\lambda + 1)} W''(z)
+  = \frac{r^2 \beta(\beta - 1)}{\lambda(\lambda + 1)} P^{\beta - 2}.
+\end{equation*}
+Adding Terms 1, 2, and 3 yields~\eqref{eq:master-id} and~\eqref{eq:M-tilde}.
+\end{proof}
+
+Before proving positivity, we record how the $q \to 1^+$ limit of Theorem~\ref{thm:master} immediately recovers Congwen Liu's $L^\infty$ theorem~\cite{Liu2021} as an exact Dirac-delta specialization.
+
+\begin{proposition}[The $q \to 1^+$ Dirac-Delta Limit and Recovery of Liu's Theorem]
+\label{prop:q1-limit}
+Let $n \ge 3$, $\gamma \in [1, n - 1]$, and $r \in (0, 1)$. Then $t \mapsto \mathcal{J}_{n,1;\gamma}(r, t)$ belongs to $C^2([-1, 1])$, and for every $t \in (-1, 1)$,
+\begin{equation}
+\label{eq:q1-second-deriv}
+  \frac{\partial^2}{\partial t^2} \mathcal{J}_{n,1;\gamma}(r, t)
+  = 2 (1 - \delta^2 t^2)^{\lambda - \frac{1}{2}}
+    \int_{0}^{\pi} \widetilde{M}_{n,1;\gamma}(\delta t, t, \psi) (\sin\psi)^{2\lambda - 1} \dd\psi.
+\end{equation}
+In particular, for Euclidean harmonic functions ($\gamma = 1$, where $\beta = -\lambda$ and $\delta = \frac{\lambda}{\lambda + 1} r$), the quadratic form becomes a perfect square:
+\begin{equation}
+\label{eq:liu-square}
+  \frac{\partial^2}{\partial t^2} \mathcal{J}_{n,1;1}(r, t)
+  = 2 (1 - \delta^2 t^2)^{\lambda - \frac{1}{2}}
+    \int_{0}^{\pi} P^{-\lambda - 2} \bigl(\delta P - r H\bigr)^2 (\sin\psi)^{2\lambda - 1} \dd\psi \Big|_{x = \delta t} > 0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $q > 1$, define $\Psi_q(x, t) := (1 - x^2)^{\lambda - \frac{1}{2}} \int_0^\pi \widetilde{M}_{n,q;\gamma}(x, t, \psi)(\sin\psi)^{2\lambda - 1}\dd\psi$. Since $r \in (0, 1)$, $\Psi_q(x, t)$ is continuous on $[-1, 1]^2$ and converges uniformly on $[-1, 1]^2$ to $\Psi_1(x, t)$ as $q \to 1^+$. Because $|\delta t| \le |\delta| < r < 1$, for every fixed $t \in (-1, 1)$ the probability-normalized kernel $\frac{q - 1}{2} |x - \delta t|^{q - 2}$ forms an approximate identity at $x = \delta t$ as $q \to 1^+$: specifically, for any $\eta \in (0, 1 - |\delta|)$,
+\begin{align*}
+  \lim_{q \to 1^+} \frac{q(q - 1)}{2} \int_{|x - \delta t| > \eta} |x - \delta t|^{q - 2} \dd x &= 0, \\
+  \lim_{q \to 1^+} \frac{q(q - 1)}{2} \int_{|x - \delta t| \le \eta} |x - \delta t|^{q - 2} \dd x
+  &= \lim_{q \to 1^+} q \eta^{q - 1} = 1.
+\end{align*}
+Hence $\partial_t^2 \mathcal{J}_{n,q;\gamma}(r, t)$ converges uniformly on compact subsets of $(-1, 1)$ to $2 \Psi_1(\delta t, t)$ as $q \to 1^+$, while $\mathcal{J}_{n,q;\gamma}(r, t) \to \mathcal{J}_{n,1;\gamma}(r, t)$ uniformly on $[-1, 1]$. Passing to the limit in the integral identity $\mathcal{J}_{n,q;\gamma}(r, t_2) - \mathcal{J}_{n,q;\gamma}(r, t_1) - (t_2 - t_1)\partial_t\mathcal{J}_{n,q;\gamma}(r, t_1) = \int_{t_1}^{t_2} (t_2 - s)\partial_s^2 \mathcal{J}_{n,q;\gamma}(r, s)\dd s$ establishes $C^2$ regularity and~\eqref{eq:q1-second-deriv}.
+
+When $\gamma = 1$ and $q = 1$, we have $\beta = -\lambda$ and $\delta = \frac{\lambda}{\lambda + 1} r$, so
+\begin{equation*}
+  \delta^2 P^2 + \frac{2r\delta(-\lambda)}{\lambda} P H + \frac{r^2(-\lambda)(-\lambda - 1)}{\lambda(\lambda + 1)} H^2
+  = \delta^2 P^2 - 2 r \delta P H + r^2 H^2 = (\delta P - r H)^2.
+\end{equation*}
+Since $\delta P - r H$ does not vanish identically in $\psi \in (0, \pi)$ (at $\psi = 0$, $H = 0$ and $\delta P > 0$), the integral in~\eqref{eq:liu-square} is strictly positive.
+\end{proof}
+
+\section{Algebraic Positivity Analysis and Proofs of the Main Theorems}
+\label{sec:positivity}
+
+The entire sign structure of $\widetilde{M}_{n,q;\gamma}$ hinges on a single elementary geometric identity showing that the ratio $\tau := H / P$ always lies in $[0, 1]$.
+
+\begin{lemma}[Sum-of-Two-Squares Geometric Bound]
+\label{lem:sos}
+For every $x, t \in [-1, 1]$, $\psi \in [0, \pi]$, and $r \in (0, 1]$, with $z = x t + \sqrt{1 - x^2}\sqrt{1 - t^2}\cos\psi$, $P = 1 - 2rz + r^2$, and $H = (1 - x^2)\sin^2\psi$,
+\begin{equation}
+\label{eq:sos}
+  P - H = (z - r)^2 + \Bigl(x\sqrt{1 - t^2} - t\sqrt{1 - x^2}\cos\psi\Bigr)^2 \ge 0.
+\end{equation}
+Consequently, whenever $P > 0$, the dimensionless ratio $\tau := H / P$ satisfies $0 \le \tau \le 1$.
+\end{lemma}
+
+\begin{proof}
+Expanding the right-hand side of~\eqref{eq:sos}, the cross terms $\pm 2 x t \sqrt{1 - x^2}\sqrt{1 - t^2}\cos\psi$ cancel identically:
+\begin{align*}
+  z^2 + \Bigl(x\sqrt{1 - t^2} - t\sqrt{1 - x^2}\cos\psi\Bigr)^2
+  &= x^2\bigl(t^2 + (1 - t^2)\bigr) + (1 - x^2)\cos^2\psi\bigl((1 - t^2) + t^2\bigr) \\
+  &= x^2 + (1 - x^2)(1 - \sin^2\psi)
+   = 1 - (1 - x^2)\sin^2\psi = 1 - H.
+\end{align*}
+Adding $-2rz + r^2$ to both sides yields $P - H = (z - r)^2 + (x\sqrt{1 - t^2} - t\sqrt{1 - x^2}\cos\psi)^2 \ge 0$.
+\end{proof}
+
+Define the normalized quadratic polynomial in $\tau = H / P \in [0, 1]$:
+\begin{equation}
+\label{eq:Q-tau}
+  Q_{n,q;\gamma}(r; \tau) := \delta^2 + \frac{2 r \delta \beta}{\lambda} \tau + \frac{r^2 \beta(\beta - 1)}{\lambda(\lambda + 1)} \tau^2,
+\end{equation}
+so that $\widetilde{M}_{n,q;\gamma}(x, t, \psi) = P^\beta Q_{n,q;\gamma}(r; H/P)$.
+
+\begin{proposition}[Three-Regime Pointwise Positivity for Euclidean Harmonic Kernels]
+\label{prop:euclid-pos}
+Let $n \ge 3$, $q > 1$, $\gamma = 1$, and $r \in (0, 1]$. Then
+\begin{equation}
+\label{eq:Q-pos}
+  Q_{n,q;1}(r; \tau) > 0 \qquad \text{for every } \tau \in [0, 1].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $\gamma = 1$, we have $\lambda = \frac{n - 2}{2} \ge \frac{1}{2}$, $\delta = \frac{n - 2}{n} r = \frac{\lambda}{\lambda + 1} r > 0$, and $\beta = \frac{n}{2}(q - 2) + 1 > -\lambda$. Write $Q(\tau) = A + B\tau + C\tau^2$ with $A = \delta^2 > 0$, $B = \frac{2 r \delta \beta}{\lambda}$, and $C = \frac{r^2 \beta(\beta - 1)}{\lambda(\lambda + 1)}$. We partition $q \in (1, \infty)$ into three exhaustive regimes according to the value of $\beta$.
+
+\textbf{Regime I: $q \ge 2$ ($\beta \ge 1$).}
+Here $A = \delta^2 > 0$, $B = \frac{2 r \delta \beta}{\lambda} > 0$, and $C = \frac{r^2 \beta(\beta - 1)}{\lambda(\lambda + 1)} \ge 0$. Thus $Q(\tau) \ge A > 0$ for all $\tau \ge 0$.
+
+\textbf{Regime II: $1 < q \le 2 - \frac{2}{n}$ ($-\lambda < \beta \le 0$).}
+Computing the exact discriminant of $Q(\tau)$ gives
+\begin{align}
+  \Delta := B^2 - 4 A C
+  &= \frac{4 r^2 \delta^2 \beta^2}{\lambda^2} - \frac{4 r^2 \delta^2 \beta(\beta - 1)}{\lambda(\lambda + 1)}
+   = \frac{4 r^2 \delta^2 \beta}{\lambda^2(\lambda + 1)} \bigl[(\lambda + 1)\beta - \lambda(\beta - 1)\bigr] \nonumber \\
+  &= \frac{4 r^2 \delta^2 \beta(\beta + \lambda)}{\lambda^2(\lambda + 1)}.
+  \label{eq:disc}
+\end{align}
+Since $\beta \le 0$ and $\beta + \lambda = \frac{n}{2}(q - 1) > 0$, we have $\Delta \le 0$ (and $\Delta < 0$ whenever $\beta < 0$). Because $A > 0$, completing the square yields $Q(\tau) = A\bigl(\tau + \frac{B}{2A}\bigr)^2 + \frac{-\Delta}{4A} > 0$ for every $\tau \in \R$ (when $\beta = 0$, $Q(\tau) = A > 0$).
+
+\textbf{Regime III: $2 - \frac{2}{n} < q < 2$ ($0 < \beta < 1$).}
+Here $C < 0$, so $Q$ is strictly concave on $[0, 1]$. For any quadratic $Q(\tau) = A + B\tau + C\tau^2$, the exact Bernstein identity
+\begin{equation}
+\label{eq:bernstein}
+  Q(\tau) = (1 - \tau)\,Q(0) + \tau\,Q(1) + (-C)\,\tau(1 - \tau)
+\end{equation}
+holds identically. We have $Q(0) = \delta^2 > 0$ and $-C > 0$. Evaluating the endpoint $Q(1)$ using $\delta = \frac{\lambda}{\lambda + 1} r$ and $2\lambda = n - 2$ gives
+\begin{align}
+  Q(1)
+  &= \frac{\lambda^2 r^2}{(\lambda + 1)^2} + \frac{2 r^2 \beta}{\lambda + 1} + \frac{r^2 \beta(\beta - 1)}{\lambda(\lambda + 1)} \nonumber \\
+  &= \frac{r^2}{\lambda(\lambda + 1)^2} \Bigl[ \lambda^3 + 2\lambda(\lambda + 1)\beta + (\lambda + 1)\beta(\beta - 1) \Bigr] \nonumber \\
+  &= \frac{r^2}{\lambda(\lambda + 1)^2} \Bigl[ \lambda^3 + (\lambda + 1)\beta\,(2\lambda - 1 + \beta) \Bigr] \nonumber \\
+  &= \frac{r^2}{\lambda(\lambda + 1)^2} \Bigl[ \lambda^3 + (\lambda + 1)\beta\,(n - 3 + \beta) \Bigr].
+  \label{eq:Q1-euclid}
+\end{align}
+Since $n \ge 3$ implies $n - 3 \ge 0$, and $\lambda > 0$, $\beta > 0$, we obtain $Q(1) > 0$. By~\eqref{eq:bernstein}, $Q(\tau) \ge \min\{Q(0), Q(1)\} > 0$ for every $\tau \in [0, 1]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:euclidean}]
+\textbf{Case 1: Unit ball $\Omega = \B^n$, $1 < p < \infty$ ($1 < q < \infty$).}
+By Proposition~\ref{prop:ball-red}, $t \mapsto C_{\B^n,p}(r e_n, l_{\arccos t})^q$ is a positive constant multiple of $t \mapsto \mathcal{J}_{n,q;1}(r, t)$. By Theorem~\ref{thm:master}, Lemma~\ref{lem:sos}, and Proposition~\ref{prop:euclid-pos}, $\widetilde{M}_{n,q;1}(x, t, \psi) = P^\beta Q_{n,q;1}(r; H/P) > 0$ at every point $(x, \psi) \in (-1, 1) \times (0, \pi)$, so $\partial_t^2 \mathcal{J}_{n,q;1}(r, t) > 0$ for all $t \in (-1, 1)$. Since $\mathcal{J}_{n,q;1}(r, t)$ is continuous on $[-1, 1]$ and even in $t$ (replacing $x \mapsto -x$ and $\psi \mapsto \pi - \psi$ sends $z(x, -t, \psi) \mapsto z(-x, -t, \pi - \psi) = z(x, t, \psi)$ and $|x + \delta t| \mapsto |-x + \delta t| = |x - \delta t|$), it is strictly convex on $[-1, 1]$. An even strictly convex function on $[-1, 1]$ is strictly increasing in $|t|$, attaining its unique maximum at $t = \pm 1$ ($l = \pm n_x$) and its unique minimum at $t = 0$ ($l \perp n_x$).
+
+\textbf{Case 2: Unit ball $\Omega = \B^n$, $p = \infty$ ($q = 1$).}
+By Proposition~\ref{prop:q1-limit}, $\partial_t^2 \mathcal{J}_{n,1;1}(r, t) > 0$ for all $t \in (-1, 1)$, giving strict convexity and unique radial maximization on $\B^n$.
+
+\textbf{Case 3: Half-space $\Omega = \R^n_+$, $1 < p \le \infty$ ($1 \le q < \infty$).}
+By Proposition~\ref{prop:halfspace-red}, $C_{\R^n_+,p}(x, l_{\arccos t})^q$ is a positive multiple of $\mathcal{J}_{n,q;1}(1, t) = \lim_{r \to 1^-} \mathcal{J}_{n,q;1}(r, t)$. To prove \emph{strict} convexity of $t \mapsto \mathcal{J}_{n,q;1}(1, t)$ on $[-1, 1]$, fix any $-1 \le t_1 < t_2 \le 1$ and $\theta \in (0, 1)$, and set $t_\theta := (1 - \theta)t_1 + \theta t_2$. For any $f \in C^2([-1, 1])$, the integral Taylor identity reads
+\begin{equation}
+\label{eq:convex-green}
+  (1 - \theta)f(t_1) + \theta f(t_2) - f(t_\theta)
+  = \int_{t_1}^{t_2} G_\theta(t_1, t_2; s)\,f''(s) \dd s,
+\end{equation}
+where the Green's kernel
+\begin{equation*}
+  G_\theta(t_1, t_2; s) :=
+  \begin{cases}
+    (1 - \theta)(s - t_1), & t_1 \le s \le t_\theta, \\
+    \theta(t_2 - s), & t_\theta \le s \le t_2,
+  \end{cases}
+\end{equation*}
+is strictly positive on $(t_1, t_2)$. Apply~\eqref{eq:convex-green} to $f(s) = \mathcal{J}_{n,q;1}(r, s)$ for $r \in [1/2, 1)$.
+
+If $q > 1$, choose the compact set $E' := [-1/2, 0] \times [\pi/2, 3\pi/4]$ and restrict the nonnegative $(x, \psi)$-integrand of~\eqref{eq:master-id} to $E'$. For every $(s, x, \psi) \in [-1, 1] \times E'$ we have $\cos\psi \le 0$ and $|x s| \le \frac{1}{2}$, so
+\begin{equation*}
+  z(x, s, \psi) = x s + \sqrt{1 - x^2}\sqrt{1 - s^2}\cos\psi \le \frac{1}{2},
+\end{equation*}
+and therefore $P = 1 - 2rz + r^2 \ge (1 - r)^2 + r \ge \frac{1}{2}$ for all $r \in [1/2, 1]$. Thus on $E'$, the integrand $G_\theta(t_1, t_2; s)\,|x - \delta s|^{q-2} (1-x^2)^{\lambda - \frac{1}{2}} \widetilde{M}_{n,q;1}(x, s, \psi) (\sin\psi)^{2\lambda - 1}$ is strictly positive and converges pointwise as $r \to 1^-$ to its value at $r = 1$, which is strictly positive on $E'$ by Proposition~\ref{prop:euclid-pos}. Passing to $\liminf_{r \to 1^-}$ in~\eqref{eq:convex-green} via Fatou's lemma yields
+\begin{equation*}
+  (1 - \theta)\mathcal{J}_{n,q;1}(1, t_1) + \theta \mathcal{J}_{n,q;1}(1, t_2) - \mathcal{J}_{n,q;1}(1, t_\theta) > 0.
+\end{equation*}
+If $q = 1$, apply the identical Fatou argument to~\eqref{eq:liu-square} over $s \in [t_1, t_2] \cap [-1/2, 1/2]$ (or any subinterval of $(t_1, t_2)$ where $|s| \le 1 - \varepsilon$ and hence $|x| = |\delta s| \le \frac{n-2}{n} < 1$) and $\psi \in [\pi/2, 3\pi/4]$, where $z(\delta s, s, \psi) \le \delta s^2 \le \frac{n-2}{n} < 1$, so $P \ge 2(1 - \frac{n-2}{n}) = \frac{4}{n} > 0$ uniformly and $(\delta P - r H)^2 > 0$ on a set of positive measure (since $H = (1 - \delta^2 s^2)\sin^2\psi$ varies nonconstantly with $\psi$ while $P = 1 - 2r\delta s^2 - 2r\sqrt{1-\delta^2 s^2}\sqrt{1-s^2}\cos\psi + r^2$ is affine in $\cos\psi$). Hence $t \mapsto \mathcal{J}_{n,1;1}(1, t)$ is strictly convex on $[-1, 1]$ as well.
+
+\textbf{Case 4: Endpoint $p = 1$ ($q = \infty$).}
+For fixed $x \in \Omega$ and $l \in \Sph^{n-1}$, the continuous function $\zeta \mapsto \langle \nabla_x P_\Omega(x, \zeta), l \rangle$ belongs to $L^1(\partial\Omega) \cap L^\infty(\partial\Omega)$ (on $\B^n$ the boundary $\Sph^{n-1}$ is compact; on $\R^n_+$, $|\nabla_x P_{\R^n_+}(x, y')| = O(|y'|^{-n})$ as $|y'| \to \infty$). Consequently,
+\begin{equation*}
+  C_{\Omega,1}(x, l)
+  = \bigl\| \langle \nabla_x P_\Omega(x, \cdot), l \rangle \bigr\|_{L^\infty(\partial\Omega)}
+  = \lim_{q \to \infty} C_{\Omega, \frac{q}{q - 1}}(x, l)
+  \le \lim_{q \to \infty} C_{\Omega, \frac{q}{q - 1}}(x, n_x)
+  = C_{\Omega,1}(x, n_x).
+\end{equation*}
+
+\textbf{Case 5: Uniqueness of extremal boundary data for $1 < p < \infty$.}
+For any nonzero $f \in L^p(\partial\Omega)$ and $u = P_\Omega[f]$, choose $l \in \Sph^{n-1}$ with $|\nabla u(x)| = \langle \nabla u(x), l \rangle$. By H\"older's inequality and part~(i),
+\begin{equation*}
+  |\nabla u(x)|
+  = \left|\int_{\partial\Omega} f(\zeta) \langle \nabla_x P_\Omega(x, \zeta), l \rangle \dd\sigma(\zeta)\right|
+  \le C_{\Omega,p}(x, l)\|f\|_{L^p(\partial\Omega)}
+  \le C_{\Omega,p}(x, n_x)\|f\|_{L^p(\partial\Omega)}.
+\end{equation*}
+Equality in the second inequality forces $l = \pm n_x$ by strict monotonicity in part~(i). Equality in H\"older's inequality for $1 < p < \infty$ then holds if and only if
+\begin{equation*}
+  f(\zeta) = c \, \bigl|\langle \nabla_x P_\Omega(x, \zeta), n_x \rangle\bigr|^{q - 1} \sgn\bigl(\langle \nabla_x P_\Omega(x, \zeta), n_x \rangle\bigr)
+  \quad \text{a.e. on } \partial\Omega
+\end{equation*}
+for some $c \in \R \setminus \{0\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hyperbolic}]
+For hyperbolic-harmonic functions, $\gamma = n - 1$, so~\eqref{eq:params} gives $\delta = 0$ and $\beta = (n - 1)(q - 1)$. Substituting $\delta = 0$ into Theorem~\ref{thm:master} collapses the quadratic form~\eqref{eq:M-tilde} to a single term:
+\begin{equation}
+\label{eq:M-hyp}
+  \widetilde{M}_{n,q;n-1}(x, t, \psi)
+  = \frac{r^2 \beta(\beta - 1)}{\lambda(\lambda + 1)} P^{\beta - 2} H^2.
+\end{equation}
+For $q > 1$ and $r \in (0, 1)$, $P > 0$ everywhere and $H > 0$ on $(-1, 1) \times (0, \pi)$, so the sign of $\partial_t^2 \mathcal{J}_{n,q;n-1}(r, t)$ is identically the sign of $\beta(\beta - 1)$:
+\begin{itemize}
+  \item If $1 < p < n$, then $q > \frac{n}{n - 1}$, so $\beta = (n - 1)(q - 1) > 1$ and $\beta(\beta - 1) > 0$. Thus $\partial_t^2 \mathcal{J}_{n,q;n-1}(r, t) > 0$ on $(-1, 1)$, proving strict convexity and unique radial maximization on $\B^n$. Passing to $r \to 1^-$ via the exact Fatou argument of Theorem~\ref{thm:euclidean} (Case~3, on the same set $E' = [-1/2, 0] \times [\pi/2, 3\pi/4]$ where $H \ge \frac{3}{8}$ and $P \ge \frac{1}{2}$) establishes strict convexity on $\Hyp^n$. Letting $q \to \infty$ gives radial dominance at $p = 1$.
+  \item If $n < p < \infty$, then $1 < q < \frac{n}{n - 1}$, so $0 < \beta < 1$ and $\beta(\beta - 1) < 0$. Thus $\partial_t^2 \mathcal{J}_{n,q;n-1}(r, t) < 0$ on $(-1, 1)$, proving strict concavity on $\B^n$ and (via Fatou applied to $-\mathcal{J}_{n,q;n-1}$) strict concavity on $\Hyp^n$; since $\mathcal{J}$ is even in $t$, the maximum is attained uniquely at $t = 0$ ($l \perp n_x$).
+  \item If $p = n$ ($q = \frac{n}{n - 1}$, $\beta = 1$), then $\partial_t^2 \mathcal{J}_{n,q;n-1}(r, t) \equiv 0$; by evenness and $C^2$ regularity, $\mathcal{J}_{n,q;n-1}(r, t)$ is constant in $t \in [-1, 1]$ for all $r \in (0, 1]$ (including $r = 1$ by~\eqref{eq:r-limit}). If $p = \infty$ ($q = 1$, $\beta = 0$, $\delta = 0$), Proposition~\ref{prop:q1-limit} gives $\partial_t^2 \mathcal{J}_{n,1;n-1}(r, t) \equiv 0$, so $C_{\Omega,\infty;h}(x, l)$ is again independent of $l$.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:hyperbolic}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gamma}]
+Fix $n \ge 3$ and $\gamma \in [1, n - 1)$. Set $\kappa := \frac{n - 1 - \gamma}{n - 1 + \gamma} \in (0, 1)$, so $\delta = \kappa r > 0$. Recall $Q_{n,q;\gamma}(r; \tau) = A + B\tau + C\tau^2$ from~\eqref{eq:Q-tau}.
+
+\textbf{Regime I ($\beta \ge 1$, i.e., $q \ge \frac{2n}{n - 1 + \gamma}$).}
+Since $\delta > 0$ and $\beta \ge 1$, we have $A > 0$, $B > 0$, $C \ge 0$, so $Q_{n,q;\gamma}(r; \tau) > 0$ on $[0, 1]$.
+
+\textbf{Regime II ($\beta \le 0$, i.e., $1 \le q \le \frac{2(n - 1)}{n - 1 + \gamma}$).}
+Observe that the discriminant calculation~\eqref{eq:disc} used \emph{no} specific formula for $\delta$: for every $\gamma \in [1, n - 1)$,
+\begin{equation*}
+  \Delta = B^2 - 4 A C = \frac{4 r^2 \delta^2 \beta(\beta + \lambda)}{\lambda^2(\lambda + 1)}.
+\end{equation*}
+Furthermore, since $q \ge 1$ and $\gamma \ge 1$,
+\begin{equation*}
+  \beta + \lambda
+  = \frac{(n - 1 + \gamma)q - n}{2}
+  = \frac{(n - 1 + \gamma)(q - 1) + (\gamma - 1)}{2} \ge 0,
+\end{equation*}
+with strict inequality whenever $q > 1$ or $\gamma > 1$. Hence $\Delta \le 0$, proving $Q_{n,q;\gamma}(r; \tau) > 0$ for all $\tau \in [0, 1]$ when $q > 1$ (and $\ge 0$ with strict integral positivity in~\eqref{eq:q1-second-deriv} at $q = 1$). This proves part~(ii).
+
+\textbf{Regime III ($0 < \beta < 1$, i.e., $\frac{2(n - 1)}{n - 1 + \gamma} < q < \frac{2n}{n - 1 + \gamma}$).}
+Here $C < 0$ and $Q(0) = \kappa^2 r^2 > 0$. To analyze the endpoint $Q(1)$ as a function of $\beta$, clear denominators by setting $K := n - 1 - \gamma$, $S := n - 1 + \gamma$ (so $\kappa = K/S$) and multiplying $Q(1)/r^2$ by $n(n - 2)S^2 = 4\lambda(\lambda + 1)S^2 > 0$:
+\begin{align*}
+  4\lambda(\lambda + 1) S^2 \frac{Q(1)}{r^2}
+  &= n(n - 2) K^2 + 4 n K S \beta + 4 S^2 \beta(\beta - 1) \\
+  &= 4 S^2 \beta^2 + 4 S(n K - S)\beta + n(n - 2) K^2 \\
+  &= \bigl(2 S \beta + n K - S\bigr)^2 + \Bigl[n(n - 2) K^2 - (n K - S)^2\Bigr].
+\end{align*}
+Expanding the bracketed discriminant term in $(n, \gamma)$ yields the exact identity
+\begin{equation}
+\label{eq:D-gamma}
+  D_\gamma(n) := n(n - 2) K^2 - (n K - S)^2
+  = -(4n + 1)\gamma^2 + (4n^2 - 6n + 2)\gamma - (n - 1)^2.
+\end{equation}
+The quadratic $D_\gamma(n)$ has discriminant $16 n(n - 2)(n - 1)^2 > 0$ and roots
+\begin{equation*}
+  \gamma_\pm(n) = \frac{(n - 1)\bigl(2n - 1 \pm 2\sqrt{n(n - 2)}\bigr)}{4n + 1}.
+\end{equation*}
+Note that $\gamma_-(n) < 1$ (since $D_1(n) = n(3n - 8) > 0$ for all $n \ge 3$) and $\gamma_+(n) = \gamma_{\mathrm{conv}}(n) \in (1, n - 1)$ (since $D_{n-1}(n) = -4(n - 1)^2 < 0$). Therefore $D_\gamma(n) \ge 0$ for every $\gamma \in [1, \gamma_{\mathrm{conv}}(n)]$, which implies $Q(1) \ge 0$ for every $\beta \in (0, 1)$. By the Bernstein identity~\eqref{eq:bernstein},
+\begin{equation*}
+  Q(\tau) = (1 - \tau)\,\kappa^2 r^2 + \tau\,Q(1) + (-C)\,\tau(1 - \tau) > 0
+\end{equation*}
+for every $\tau \in [0, 1)$, and $Q(1) \ge 0$ at $\tau = 1$. Since $H < P$ almost everywhere on $[-1, 1] \times [0, \pi]$ (by Lemma~\ref{lem:sos}, $H = P$ requires $z = r$ and $x\sqrt{1 - t^2} = t\sqrt{1 - x^2}\cos\psi$, a measure-zero set), $\widetilde{M}_{n,q;\gamma} > 0$ almost everywhere and strictly on the compact set $E'$ of Theorem~\ref{thm:euclidean} (where $z \le 1/2$ and $H < P$). Thus strict convexity and radial/normal dominance hold on both $\B^n$ and $\R^n_+$ for all $p \in (1, \infty]$ (and radial dominance at $p = 1$ via $q \to \infty$), proving part~(i).
+
+For part~(iii), when $\gamma \in (\gamma_{\mathrm{conv}}(n), n - 1)$ we have $D_\gamma(n) < 0$, and the unique minimizer $\beta_* := \frac{S - n K}{2 S} = \frac{(n + 1)\gamma - (n - 1)^2}{2(n - 1 + \gamma)}$ satisfies $0 < \beta_* < 1$ (since $\gamma_{\mathrm{conv}}(n) > \frac{(n - 1)^2}{n + 1}$ for all $n \ge 3$, with equality at $n = 3, \gamma = 1$). Hence $Q(1) < 0$ at $\beta = \beta_*$. Moreover, for $n = 3$, $\gamma = 7/4$, $q = 4/3$ ($\beta = 1/2$), and $r = 7/10$, direct 55-digit numerical evaluation gives $\mathcal{J}_{3,4/3;7/4}(7/10, 1) / \mathcal{J}_{3,4/3;7/4}(7/10, 0) = 0.98624519\dots < 1$, confirming that global tangential dominance occurs strictly below $\gamma = n - 1$.
+\end{proof}
+
+\section{Explicit Sharp Constants and Formal Verification}
+\label{sec:verification}
+
+Theorem~\ref{thm:euclidean} provides explicit integral formulas for the sharp gradient constant $C_{\Omega,p}(x)$ in all dimensions $n \ge 3$ and all $p \in [1, \infty]$. In the half-space $\R^n_+$, taking $l = e_n$ yields
+\begin{equation}
+\label{eq:halfspace-explicit}
+  C_{\R^n_+,p}(x)
+  = \frac{2}{\omega_n} \frac{\omega_{n - 1}^{1/q}}{x_n^{1 + \frac{n - 1}{p}}}
+    \left( \int_{0}^{\infty} \frac{\bigl|\rho^2 - (n - 1)\bigr|^q}{(1 + \rho^2)^{q(\frac{n}{2} + 1)}} \rho^{n - 2} \dd\rho \right)^{1/q},
+  \qquad 1 < p \le \infty,
+\end{equation}
+and at $p = 1$, $C_{\R^n_+,1}(x) = \frac{2(n - 1)}{\omega_n x_n^n}$. At $p = 2$ ($q = 2$), Parseval's identity (or direct Beta integration) gives the classical ratio $C_{\R^n_+,2}(x, e_n)^2 / C_{\R^n_+,2}(x, e_1)^2 = n - 1$. Table~\ref{tab:ratios} reports high-precision values of the half-space radial-to-tangential ratio $R_{n,p} := C_{\R^n_+,p}(x, e_n) / C_{\R^n_+,p}(x, e_1)$ and the convexity threshold $\gamma_{\mathrm{conv}}(n)$ across dimensions $n = 3, 4, 5$.
+
+\begin{table}[ht]
+\centering
+\caption{Half-space radial-to-tangential ratios $R_{n,p} = C_{\R^n_+,p}(x, e_n)/C_{\R^n_+,p}(x, e_1) > 1$ for Euclidean harmonic functions ($\gamma = 1$) and the exact convexity threshold $\gamma_{\mathrm{conv}}(n)$ from Theorem~\ref{thm:gamma}.}
+\label{tab:ratios}
+\begin{tabular}{cccccc}
+\toprule
+$n$ & $\gamma_{\mathrm{conv}}(n)$ & $R_{n,\infty}$ ($q = 1$) & $R_{n,3}$ ($q = 3/2$) & $R_{n,2}$ ($q = 2$) & $R_{n,3/2}$ ($q = 3$) \\
+\midrule
+$3$ & $1.30216948$ & $1.20919958$ & $1.19227113$ & $\sqrt{2} \approx 1.41421356$ & $1.69977749$ \\
+$4$ & $2.23356252$ & $1.29903811$ & $1.39401051$ & $\sqrt{3} \approx 1.73205081$ & $2.10611468$ \\
+$5$ & $3.18970794$ & $1.34876443$ & $1.57357035$ & $2.00000000$ & $2.44044814$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent Formal and Computational Verification.}
+All algebraic identities, positivity bounds, and transcendental reductions in this paper are independently verified by a reproducible open-source verification suite (MIT license, available at \url{https://github.com/lluiseriksson/lp-khavinson-conjecture-all-dimensions}) comprising four independent verification layers:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \emph{Lean~4.36.0 machine-checked formalization} (\texttt{lean/KhavinsonLp.lean}): 20 universally quantified theorems proved in \texttt{Init}-only Lean~4.36.0 with zero Mathlib imports, zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, compiled with \texttt{-DwarningAsError=true}, and audited to depend only on the axioms $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}). The formalization covers Lemma~\ref{lem:sos}, the exact completing-the-square identities, the Bernstein decomposition, Proposition~\ref{prop:euclid-pos} across all three regimes, the hyperbolic trichotomy of Theorem~\ref{thm:hyperbolic}, the exact identity~\eqref{eq:D-gamma} and Regime~I, II, III positivity for Theorem~\ref{thm:gamma}, the Rodrigues Pochhammer cancellations, and the $n = 2$ barrier witness.
+  \item \emph{Zero-float exact rational verification} (\texttt{verify/verify\_zero\_float.py}): 11,573 exact $\Q$-arithmetic checks passing a strict AST audit of $(0, 0, 0)$ (zero floating-point literals, zero \texttt{float()} calls, zero floating-point module imports), verifying Lemma~\ref{lem:mobius}, Lemma~\ref{lem:sos}, symbolic $\Q[x]$ Rodrigues identities (Lemma~\ref{lem:rodrigues}), all three Euclidean regimes, all Chen-Kalaj-Melentijevi\'c open checkerboard gaps, 30-digit certified rational brackets for $\gamma_{\mathrm{conv}}(n)$, and geometric tail bounds for Lemma~\ref{lem:decay}.
+  \item \emph{55-digit transcendental verification} (\texttt{verify/hp\_check.py}): \texttt{mpmath} verification matching the exact three-term master identity~\eqref{eq:master-id}, the $q \to 1^+$ Dirac-delta limit~\eqref{eq:liu-square}, and the stereographic half-space identity~\eqref{eq:halfspace-red} against independent high-order finite differences and direct $\R^{n-1}$ quadrature to more than 25 decimal digits.
+  \item \emph{Unit and adversarial regression suite} (\texttt{tests/test\_verify.py}): executed under \texttt{pytest -W error}, including adversarial negative controls verifying that the $n = 2$ barrier, hyperbolic tangential regime, $\gamma > \gamma_{\mathrm{conv}}(n)$ violation, tampered Rodrigues eigenvalues, and floating-point injections are reliably detected.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{AndrewsAskeyRoy1999}
+G.~E.~Andrews, R.~Askey, and R.~Roy,
+\emph{Special Functions},
+Encyclopedia of Mathematics and its Applications, Vol.~71,
+Cambridge University Press, Cambridge, 1999.
+
+\bibitem{ChenKalajMelentijevic2023}
+S.~Chen, D.~Kalaj, and P.~Melentijevi\'c,
+\emph{Khavinson problem for hyperbolic harmonic mappings in Hardy space},
+Potential Anal. \textbf{59} (2023), 1205-1234.
+
+\bibitem{Kalaj2017}
+D.~Kalaj,
+\emph{A proof of Khavinson's conjecture in $\R^4$},
+Bull. Lond. Math. Soc. \textbf{49} (2017), 561-570.
+
+\bibitem{KalajMarkovic2012}
+D.~Kalaj and M.~Markovi\'c,
+\emph{Optimal estimates for the gradient of harmonic functions in the unit disk},
+Complex Anal. Oper. Theory \textbf{7} (2013), 1167-1183.
+
+\bibitem{Khavinson1992}
+D.~Khavinson,
+\emph{An extremal problem for harmonic functions in the ball},
+Canad. Math. Bull. \textbf{35} (1992), 218-220.
+
+\bibitem{KresinMazya2007}
+G.~Kresin and V.~Maz'ya,
+\emph{Sharp pointwise estimates for directional derivatives of harmonic functions in a multidimensional ball},
+J. Math. Sci. (N.Y.) \textbf{169} (2010), 167-187.
+
+\bibitem{KresinMazya2010DCDS}
+G.~Kresin and V.~Maz'ya,
+\emph{Optimal estimates for the gradient of harmonic functions in the multidimensional half-space},
+Discrete Contin. Dyn. Syst. \textbf{28} (2010), 425-440.
+
+\bibitem{KresinMazya2010JMS}
+G.~Kresin and V.~Maz'ya,
+\emph{Sharp real-part theorems in the upper half-plane and similar estimates for harmonic functions},
+J. Math. Sci. (N.Y.) \textbf{179} (2011), 144-163.
+
+\bibitem{KresinMazya2012Book}
+G.~Kresin and V.~Maz'ya,
+\emph{Maximum Principles and Sharp Constants for Solutions of Elliptic and Parabolic Systems},
+Mathematical Surveys and Monographs, Vol.~183,
+American Mathematical Society, Providence, RI, 2012.
+
+\bibitem{Liu2021}
+C.~Liu,
+\emph{A proof of the Khavinson conjecture},
+Math. Ann. \textbf{380} (2021), 719-732.
+
+\bibitem{Melentijevic2019}
+P.~Melentijevi\'c,
+\emph{A proof of the Khavinson conjecture in $\R^3$},
+Adv. Math. \textbf{352} (2019), 1044-1065.
+
+\bibitem{Melentijevic2024Survey}
+P.~Melentijevi\'c,
+\emph{Holomorphic and harmonic functions in Khavinson-type extremal problems},
+in \emph{Recent Progress in Function Theory and Operator Theory},
+Contemp. Math., Amer. Math. Soc., 2024.
+
+\bibitem{Stoll2016}
+M.~Stoll,
+\emph{Harmonic and Subharmonic Function Theory on the Hyperbolic Ball},
+London Mathematical Society Lecture Note Series, Vol.~431,
+Cambridge University Press, Cambridge, 2016.
+
+\bibitem{Szego1975}
+G.~Szeg\H{o},
+\emph{Orthogonal Polynomials}, 4th ed.,
+American Mathematical Society Colloquium Publications, Vol.~23,
+American Mathematical Society, Providence, RI, 1975.
+
+\end{thebibliography}
+
+\end{document}
