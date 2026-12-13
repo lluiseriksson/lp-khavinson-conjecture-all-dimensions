@@ -71,6 +71,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends \
+            lmodern \
             texlive-latex-base \
             texlive-latex-recommended \
             texlive-latex-extra \
@@ -84,8 +85,8 @@ jobs:
             exit 1
           fi
           cd paper
-          pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
-          pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex || { tail -n 60 main.log; exit 1; }
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex || { tail -n 60 main.log; exit 1; }
           if grep -qE 'LaTeX Warning|Overfull \\hbox|Underfull \\hbox|Overfull \\vbox|Underfull \\vbox' main.log; then
             echo "ERROR: LaTeX warning or box issue detected:"
             grep -nE 'LaTeX Warning|Overfull \\hbox|Underfull \\hbox|Overfull \\vbox|Underfull \\vbox' main.log
